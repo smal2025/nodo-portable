@@ -1,0 +1,68 @@
+{
+  "nombre": "Ejercicio 07 — Barra PV con límite de potencia reactiva (Pumacayo y Romero, VII·7)",
+  "base_mva": 50.0,
+  "barras": [
+    {
+      "id": 1,
+      "tipo": "slack",
+      "vm": 1.05,
+      "va": 0.0,
+      "pd": 0.0,
+      "qd": 0.0,
+      "pg": 0.0,
+      "qg": 0.0,
+      "bs": 0.0
+    },
+    {
+      "id": 2,
+      "tipo": "pq",
+      "vm": 1.0,
+      "va": 0.0,
+      "pd": 0.0,
+      "qd": 0.0,
+      "pg": 0.6,
+      "qg": 1.0,
+      "bs": 0.0
+    },
+    {
+      "id": 3,
+      "tipo": "pv",
+      "vm": 1.05,
+      "va": 0.0,
+      "pd": 1.2,
+      "qd": 0.6,
+      "pg": 0.0,
+      "qg": 0.0,
+      "bs": 0.0
+    }
+  ],
+  "lineas": [
+    {
+      "desde": 1,
+      "hacia": 2,
+      "r": 0.021142,
+      "x": 0.087483,
+      "b": 0.0452,
+      "tap": 1.0,
+      "shift": 0.0
+    },
+    {
+      "desde": 1,
+      "hacia": 3,
+      "r": 0.021142,
+      "x": 0.087483,
+      "b": 0.0452,
+      "tap": 1.0,
+      "shift": 0.0
+    },
+    {
+      "desde": 2,
+      "hacia": 3,
+      "r": 0.021142,
+      "x": 0.087483,
+      "b": 0.0452,
+      "tap": 1.0,
+      "shift": 0.0
+    }
+  ]
+}

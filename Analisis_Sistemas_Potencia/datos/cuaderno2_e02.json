@@ -1,0 +1,68 @@
+{
+  "nombre": "Cuaderno 2 · E02 — Generación y consumo en una barra PV (138 kV)",
+  "base_mva": 100.0,
+  "barras": [
+    {
+      "id": 1,
+      "tipo": "slack",
+      "vm": 1.03,
+      "va": 0.0,
+      "pd": 0.0,
+      "qd": 0.0,
+      "pg": 0.0,
+      "qg": 0.0,
+      "bs": 0.0
+    },
+    {
+      "id": 2,
+      "tipo": "pv",
+      "vm": 1.01,
+      "va": 0.0,
+      "pd": 0.3,
+      "qd": 0.12,
+      "pg": 0.65,
+      "qg": 0.0,
+      "bs": 0.0
+    },
+    {
+      "id": 3,
+      "tipo": "pq",
+      "vm": 1.0,
+      "va": 0.0,
+      "pd": 1.0,
+      "qd": 0.45,
+      "pg": 0.0,
+      "qg": 0.0,
+      "bs": 0.0
+    }
+  ],
+  "lineas": [
+    {
+      "desde": 1,
+      "hacia": 2,
+      "r": 0.03,
+      "x": 0.15,
+      "b": 0.02,
+      "tap": 1.0,
+      "shift": 0.0
+    },
+    {
+      "desde": 1,
+      "hacia": 3,
+      "r": 0.02,
+      "x": 0.1,
+      "b": 0.03,
+      "tap": 1.0,
+      "shift": 0.0
+    },
+    {
+      "desde": 2,
+      "hacia": 3,
+      "r": 0.01,
+      "x": 0.2,
+      "b": 0.02,
+      "tap": 1.0,
+      "shift": 0.0
+    }
+  ]
+}

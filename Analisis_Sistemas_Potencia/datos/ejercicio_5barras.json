@@ -1,0 +1,19 @@
+{
+  "nombre": "Ejercicio 5 barras (Grainger & Stevenson, tablas 8.2 y 8.3)",
+  "base_mva": 100,
+  "barras": [
+    {"id": 1, "tipo": "slack", "vm": 1.02, "va": 0.0, "pd": 0.0, "qd": 0.0, "pg": 0.0, "qg": 0.0},
+    {"id": 2, "tipo": "pq", "vm": 1.00, "va": 0.0, "pd": 0.60, "qd": 0.30, "pg": 0.0, "qg": 0.0},
+    {"id": 3, "tipo": "pv", "vm": 1.04, "va": 0.0, "pd": 0.0, "qd": 0.0, "pg": 1.00, "qg": 0.0, "qmin": -9.9, "qmax": 9.9},
+    {"id": 4, "tipo": "pq", "vm": 1.00, "va": 0.0, "pd": 0.40, "qd": 0.10, "pg": 0.0, "qg": 0.0},
+    {"id": 5, "tipo": "pq", "vm": 1.00, "va": 0.0, "pd": 0.60, "qd": 0.20, "pg": 0.0, "qg": 0.0}
+  ],
+  "lineas": [
+    {"desde": 1, "hacia": 2, "r": 0.10, "x": 0.40, "b": 0.0, "tap": 1.0, "shift": 0.0},
+    {"desde": 1, "hacia": 4, "r": 0.15, "x": 0.60, "b": 0.0, "tap": 1.0, "shift": 0.0},
+    {"desde": 1, "hacia": 5, "r": 0.05, "x": 0.20, "b": 0.0, "tap": 1.0, "shift": 0.0},
+    {"desde": 2, "hacia": 3, "r": 0.05, "x": 0.20, "b": 0.0, "tap": 1.0, "shift": 0.0},
+    {"desde": 2, "hacia": 4, "r": 0.10, "x": 0.40, "b": 0.0, "tap": 1.0, "shift": 0.0},
+    {"desde": 3, "hacia": 5, "r": 0.05, "x": 0.20, "b": 0.0, "tap": 1.0, "shift": 0.0}
+  ]
+}

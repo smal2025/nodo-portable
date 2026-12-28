@@ -1,0 +1,934 @@
+{
+  "capitulo": 6,
+  "titulo": "Capítulo 6 — Representación de los sistemas de potencia (valores por unidad)",
+  "fuente": "W. D. Stevenson, Análisis de Sistemas Eléctricos de Potencia, 2.ª ed., capítulo 6 (Representación de los sistemas de potencia)",
+  "lecciones": [
+    {
+      "id": "leccion_9",
+      "numero": "Lección 9",
+      "problema_id": "ejemplo_6_1",
+      "numero_libro": "Ejemplo 6.1",
+      "titulo": "Cambio de base de la reactancia de un generador",
+      "tema": "Por unidad · cambio de base (ec. 6.13)",
+      "objetivo": "Pasar la reactancia subtransitoria de un generador de la base de placa a la base nueva de los cálculos, con la ec. (6.13).",
+      "enunciado": "La reactancia X'' de un generador es 0.20 por unidad basada en la placa del generador de 13.2 kV, 30 000 kVA. La base para los cálculos es 13.8 kV, 50 000 kVA. Encuentre X'' en esta nueva base.",
+      "resultado_libro": "X'' = 0.305 pu en la base nueva de 13.8 kV y 50 MVA (el libro imprime 0.306 por redondeo intermedio).",
+      "tabla_libro": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["X'' en la placa", "0.20 pu (13.2 kV, 30 MVA)"],
+          ["Base nueva", "13.8 kV, 50 MVA"],
+          ["Factor de tensión (13.2/13.8)²", "0.9149"],
+          ["Factor de potencia 50/30", "1.6667"],
+          ["X'' en la base nueva", "0.305 pu"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Ejemplo 6.1", "archivo": "ejercicios/capturas/ficha_ejemplo_6_1.png", "pie": "Ejemplo 6.1: cambio de base de la reactancia de un generador (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota la reactancia de placa y la base nueva que pide el problema."},
+        {"donde": "Fórmula: ec. (6.13)", "accion": "Escribe el cambio de base: Z_nueva = Z_dada · (kV_dado / kV_nuevo)² · (MVA_nuevo / MVA_dado)."},
+        {"donde": "Practica aquí → botón «Calcular X'' en la base nueva»", "accion": "El programa aplica la ec. (6.13) y muestra el factor de tensión, el factor de potencia y el resultado."},
+        {"donde": "Tu respuesta", "accion": "Escribe X'' en la base nueva y pulsa «✅ Comprobar respuesta». La respuesta es 0.305 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Compara la fórmula con el camino de los ohmios: X en ohmios entre la impedancia base nueva."}
+      ],
+      "pista": "Multiplica por el cuadrado de la relación de tensiones (menor que 1) y por la relación de potencias (50/30, mayor que 1).",
+      "explicacion": "X'' sube de 0.20 a 0.305 pu porque la base de potencia crece más (50/30) de lo que baja el factor de tensión (13.2/13.8)² = 0.9149.",
+      "pasos_libro": [
+        {
+          "titulo": "Identifica la base de placa y la base nueva",
+          "detalle": "La reactancia de placa se mide sobre los valores nominales del generador. La base nueva es la que se usará en todo el sistema.",
+          "formula": "Z dada = 0.20 pu (base 13.2 kV, 30 MVA)\nBase nueva: 13.8 kV, 50 MVA",
+          "latex": ["Z_{\\text{dada}} = 0.20\\ \\text{pu}\\quad (13.2\\ \\text{kV},\\ 30\\ \\text{MVA})", "\\text{Base nueva: } 13.8\\ \\text{kV},\\ 50\\ \\text{MVA}"]
+        },
+        {
+          "titulo": "Aplica la ecuación del cambio de base (6.13)",
+          "detalle": "La impedancia por unidad es directamente proporcional a los kVA base e inversamente proporcional al cuadrado de la tensión base.",
+          "formula": "Z nueva = Z dada · (kV dado / kV nuevo)² · (MVA nueva / MVA dada)",
+          "latex": "Z_{\\text{nueva}} = Z_{\\text{dada}} \\left( \\frac{kV_{\\text{dado}}}{kV_{\\text{nuevo}}} \\right)^{2} \\left( \\frac{MVA_{\\text{nuevo}}}{MVA_{\\text{dado}}} \\right)"
+        },
+        {
+          "titulo": "Sustituye los valores",
+          "detalle": "El factor de tensión vale 0.9149 y el de potencia 1.6667.",
+          "formula": "X'' = 0.20 · (13.2 / 13.8)² · (50 / 30)\nX'' = 0.20 · 0.9149 · 1.6667 = 0.305 pu",
+          "latex": ["X'' = 0.20 \\left( \\frac{13.2}{13.8} \\right)^{2} \\left( \\frac{50}{30} \\right)", "X'' = 0.20 \\cdot 0.9149 \\cdot 1.6667 = 0.305\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Comprueba con la impedancia en ohmios",
+          "detalle": "Pasa X'' a ohmios con la base de placa y divide entre la impedancia base nueva. Da lo mismo.",
+          "formula": "X = 0.20 · 13.2² / 30 = 1.1616 Ω\nZ base nueva = 13.8² / 50 = 3.8088 Ω\nX'' = 1.1616 / 3.8088 = 0.305 pu",
+          "latex": ["X = 0.20\\,\\frac{13.2^{2}}{30} = 1.1616\\ \\Omega", "Z_{\\text{base}} = \\frac{13.8^{2}}{50} = 3.8088\\ \\Omega", "X'' = \\frac{1.1616}{3.8088} = 0.305\\ \\text{pu}"]
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular X'' en la base nueva",
+        "calculo": {
+          "operacion": "cambio_base",
+          "parametros": {"z_pu": 0.20, "kv_dado": 13.2, "mva_dado": 30, "kv_nuevo": 13.8, "mva_nuevo": 50}
+        },
+        "pregunta": "¿Cuánto vale X'' del generador en la base de 13.8 kV y 50 MVA, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.305,
+        "tolerancia": 0.003,
+        "formato": "%.3f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Fórmula del libro (ec. 6.13)", "operacion": "cambio_base", "parametros": {"z_pu": 0.20, "kv_dado": 13.2, "mva_dado": 30, "kv_nuevo": 13.8, "mva_nuevo": 50}},
+          {"etiqueta": "Por ohmios: X / Z base nueva", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 1.1616, "kv_base": 13.8, "mva_base": 50}}
+        ],
+        "explicacion": "Los dos caminos dan 0.305 pu. El libro imprime 0.306 por los redondeos intermedios; la diferencia (0.001 pu) está dentro de la tolerancia."
+      }
+    },
+    {
+      "id": "leccion_10",
+      "numero": "Lección 10",
+      "problema_id": "ejemplo_6_2",
+      "numero_libro": "Ejemplo 6.2",
+      "titulo": "Reactancia de dispersión de un transformador en por unidad",
+      "tema": "Por unidad · impedancia base de un transformador",
+      "objetivo": "Convertir una reactancia de dispersión medida en ohmios a por unidad y ver que el valor no depende del lado del transformador donde se mida.",
+      "enunciado": "Un transformador monofásico se especifica como 110/440 V, 2.5 kVA. La reactancia de pérdidas medida desde el lado de baja tensión es 0.60 Ω. Determinar la reactancia de pérdidas por unidad.",
+      "resultado_libro": "Z base del lado de 110 V = 0.110² · 1000 / 2.5 = 4.84 Ω; X = 0.60 / 4.84 = 0.124 pu. Medida en el lado de 440 V: X = 0.60 · (440/110)² = 9.6 Ω, Z base = 77.44 Ω y X = 0.124 pu.",
+      "tabla_libro": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["Placa", "110/440 V, 2.5 kVA"],
+          ["Z base lado baja (110 V)", "4.84 Ω"],
+          ["X de dispersión (baja)", "0.60 Ω"],
+          ["X en por unidad", "0.124 pu"],
+          ["X referida al lado de 440 V", "9.6 Ω"],
+          ["Z base lado alta (440 V)", "77.44 Ω"],
+          ["X en por unidad (alta)", "0.124 pu"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Ejemplo 6.2", "archivo": "ejercicios/capturas/ficha_ejemplo_6_2.png", "pie": "Ejemplo 6.2: reactancia de dispersión de un transformador monofásico (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota la placa del transformador (110/440 V, 2.5 kVA) y la reactancia medida en baja (0.60 Ω)."},
+        {"donde": "Fórmula: ec. (6.11)", "accion": "Impedancia base = (kV)² / MVA, con los valores del lado donde se mide."},
+        {"donde": "Practica aquí → botón «Calcular X en por unidad»", "accion": "El programa calcula la impedancia base del lado de baja y divide la reactancia entre ella."},
+        {"donde": "Tu respuesta", "accion": "Escribe la reactancia en pu y pulsa «✅ Comprobar respuesta». La respuesta es 0.124 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Repite el cálculo desde el lado de 440 V: el valor en pu debe ser el mismo."}
+      ],
+      "pista": "Usa kV = 0.110 y MVA = 2.5 / 1000 = 0.0025 en la fórmula Z base = kV² / MVA.",
+      "explicacion": "Z base = 0.110² / 0.0025 = 4.84 Ω y X = 0.60 / 4.84 = 0.124 pu. En el lado de alta, la reactancia y la impedancia base se multiplican por (440/110)² = 16: 9.6 Ω / 77.44 Ω = 0.124 pu.",
+      "pasos_libro": [
+        {
+          "titulo": "Toma los datos de placa en kV y MVA",
+          "detalle": "El lado de baja es 110 V = 0.110 kV y la potencia es 2.5 kVA = 0.0025 MVA.",
+          "formula": "V baja = 0.110 kV   V alta = 0.440 kV\nS = 2.5 kVA = 0.0025 MVA",
+          "latex": ["V_{\\text{baja}} = 0.110\\ \\text{kV},\\quad V_{\\text{alta}} = 0.440\\ \\text{kV}", "S = 2.5\\ \\text{kVA} = 0.0025\\ \\text{MVA}"]
+        },
+        {
+          "titulo": "Calcula la impedancia base del lado de baja tensión",
+          "detalle": "Se usan la tensión nominal y la potencia nominal del lado donde se mide la reactancia.",
+          "formula": "Z base = 0.110² · 1000 / 2.5 = 4.84 Ω",
+          "latex": "Z_{\\text{base}} = \\frac{0.110^{2}\\cdot 1000}{2.5} = 4.84\\ \\Omega"
+        },
+        {
+          "titulo": "Pasa la reactancia a por unidad",
+          "detalle": "Divide la reactancia real entre la impedancia base.",
+          "formula": "X = 0.60 Ω / 4.84 Ω = 0.12397 ≈ 0.124 pu",
+          "latex": "X = \\frac{0.60\\ \\Omega}{4.84\\ \\Omega} = 0.124\\ \\text{pu}"
+        },
+        {
+          "titulo": "Comprueba desde el lado de alta tensión",
+          "detalle": "La reactancia referida al lado de 440 V es 0.60 · 16 = 9.6 Ω. La impedancia base de ese lado es 0.440² / 0.0025 = 77.44 Ω.",
+          "formula": "X alta = 0.60 · (440/110)² = 9.6 Ω\nZ base alta = 0.440² / 0.0025 = 77.44 Ω\nX = 9.6 / 77.44 = 0.124 pu",
+          "latex": ["X_{\\text{alta}} = 0.60 \\left( \\frac{440}{110} \\right)^{2} = 9.6\\ \\Omega", "Z_{\\text{base, alta}} = \\frac{0.440^{2}}{0.0025} = 77.44\\ \\Omega", "X = \\frac{9.6}{77.44} = 0.124\\ \\text{pu}"]
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular X en por unidad",
+        "calculo": {
+          "operacion": "ohm_a_pu",
+          "parametros": {"z_ohm": 0.60, "kv_base": 0.110, "mva_base": 0.0025}
+        },
+        "pregunta": "¿Cuánto vale la reactancia de dispersión del transformador en por unidad, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.124,
+        "tolerancia": 0.002,
+        "formato": "%.3f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Desde el lado de 110 V (0.60 Ω / 4.84 Ω)", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 0.60, "kv_base": 0.110, "mva_base": 0.0025}},
+          {"etiqueta": "Desde el lado de 440 V (9.6 Ω / 77.44 Ω)", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 9.6, "kv_base": 0.440, "mva_base": 0.0025}}
+        ],
+        "explicacion": "El valor por unidad no depende del lado del transformador donde se mida: al pasar la reactancia a ohmios del otro lado, la impedancia base cambia en la misma proporción (factor 16)."
+      }
+    },
+    {
+      "id": "leccion_11",
+      "numero": "Lección 11",
+      "problema_id": "ejemplo_6_3",
+      "numero_libro": "Ejemplo 6.3",
+      "titulo": "Selección de bases y carga en por unidad (sistema A–B–C)",
+      "tema": "Por unidad · selección de bases en un sistema con transformadores",
+      "objetivo": "Elegir las tensiones base de cada parte del sistema a partir de la relación de los transformadores y expresar una carga en por unidad.",
+      "enunciado": "Las tres partes de un sistema eléctrico monofásico, designadas A, B y C, están interconectadas por transformadores. A–B: 10 000 kVA, 13.9–138 kV, reactancia de dispersión 10 %. B–C: 10 000 kVA, 69–138 kV, reactancia de dispersión 8 %. Si en el circuito B se toman como base 10 000 kVA y 138 kV, determinar la impedancia por unidad de una carga óhmica pura de 300 Ω en el circuito C, referida a los circuitos C, B y A. Determinar la regulación de tensión si la tensión en la carga es de 66 kV y la tensión de entrada al circuito A permanece constante.",
+      "resultado_libro": "V base A = 13.8 kV; V base C = 69 kV. Z base C = 69² · 1000 / 10 000 = 476 Ω; R carga = 300 / 476 = 0.63 pu (la misma en A, B y C). Regulación de tensión: 3.97 %.",
+      "tabla_libro": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["Base en el circuito B", "10 000 kVA, 138 kV"],
+          ["V base del circuito A", "13.8 kV"],
+          ["V base del circuito C", "69 kV"],
+          ["Z base del circuito C", "476 Ω"],
+          ["Carga de 300 Ω en C", "0.63 pu"],
+          ["Carga referida a B", "1200 Ω / 1904 Ω = 0.63 pu"],
+          ["Regulación de tensión", "3.97 %"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Ejemplo 6.3", "archivo": "ejercicios/capturas/ficha_ejemplo_6_3.png", "pie": "Ejemplo 6.3: sistema monofásico A–B–C con dos transformadores y carga de 300 Ω (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota las relaciones de los transformadores y la base del circuito B: 10 000 kVA y 138 kV."},
+        {"donde": "Fórmula: relación de tensiones de los transformadores", "accion": "V base A = 0.1 · 138 kV; V base C = 0.5 · 138 kV. La potencia base (10 MVA) es la misma en todo el sistema."},
+        {"donde": "Practica aquí → botón «Calcular la carga en pu»", "accion": "El programa calcula la impedancia base del circuito C y divide la carga de 300 Ω entre ella."},
+        {"donde": "Tu respuesta", "accion": "Escribe la carga en pu y pulsa «✅ Comprobar respuesta». La respuesta es 0.63 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Refiere la carga al circuito B (1200 Ω) y divide entre su impedancia base (1904.4 Ω): se obtiene lo mismo."}
+      ],
+      "pista": "La tensión base del circuito C se obtiene con la relación del transformador B–C: 138 · (69/138) = 69 kV.",
+      "explicacion": "La carga de 300 Ω vale 0.63 pu en cualquier parte del sistema. Al referir la impedancia y la base por la misma relación de vueltas, el valor por unidad no cambia.",
+      "pasos_libro": [
+        {
+          "titulo": "Determina las bases de cada circuito",
+          "detalle": "Los transformadores fijan la relación de tensiones. Como la base en B es 138 kV, la base de A sale de la relación de A–B (13.9/138) y la de C de la relación de B–C (69/138).",
+          "formula": "V base A = (13.9 / 138) · 138 ≈ 13.8 kV\nV base C = (69 / 138) · 138 = 69 kV",
+          "latex": ["V_{\\text{base A}} = 0.1 \\cdot 138 \\approx 13.8\\ \\text{kV}", "V_{\\text{base C}} = 0.5 \\cdot 138 = 69\\ \\text{kV}"]
+        },
+        {
+          "titulo": "Calcula la impedancia base del circuito C",
+          "detalle": "Se usa la ec. (6.11): Z base = (kV)² / MVA.",
+          "formula": "Z base C = 69² · 1000 / 10 000 = 476 Ω",
+          "latex": "Z_{\\text{base C}} = \\frac{69^{2}\\cdot 1000}{10\\,000} = 476\\ \\Omega"
+        },
+        {
+          "titulo": "Expresa la carga en por unidad",
+          "detalle": "Divide la resistencia real entre la impedancia base.",
+          "formula": "R carga = 300 Ω / 476 Ω = 0.63 pu",
+          "latex": "R_{\\text{carga}} = \\frac{300\\ \\Omega}{476\\ \\Omega} = 0.63\\ \\text{pu}"
+        },
+        {
+          "titulo": "Comprueba refiriéndola al circuito B",
+          "detalle": "La carga referida a B se multiplica por (138/69)² = 4. La impedancia base de B es 138² / 10 = 1904 Ω.",
+          "formula": "R en B = 300 · (138/69)² = 1200 Ω\nZ base B = 138² / 10 = 1904 Ω\nR = 1200 / 1904 = 0.63 pu",
+          "latex": ["R_B = 300 \\left( \\frac{138}{69} \\right)^{2} = 1200\\ \\Omega", "Z_{\\text{base B}} = \\frac{138^{2}}{10} = 1904\\ \\Omega", "R = \\frac{1200}{1904} = 0.63\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Regulación de tensión (parte final del ejemplo)",
+          "detalle": "Con la tensión en la carga (66 kV) y las reactancias en pu de los dos transformadores: V carga = 66/69 = 0.957 pu; I = 0.957/0.63 = 1.52 pu; V entrada = I·(j0.10 + j0.08) + 0.957.",
+          "formula": "V entrada = 1.52 · (j0.10 + j0.08) + 0.957 = 0.957 + j0.274\n|V entrada| = 0.995 pu\nRegulación = (0.995 − 0.957) / 0.957 · 100 = 3.97 %",
+          "latex": ["V_{\\text{entrada}} = 1.52\\,(j0.10 + j0.08) + 0.957 = 0.957 + j0.274\\ \\text{pu}", "|V_{\\text{entrada}}| = 0.995\\ \\text{pu}", "\\text{Regulación} = \\frac{0.995 - 0.957}{0.957}\\cdot 100 = 3.97\\ %"]
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular la carga en pu",
+        "calculo": {
+          "operacion": "ohm_a_pu",
+          "parametros": {"z_ohm": 300, "kv_base": 69, "mva_base": 10}
+        },
+        "pregunta": "¿Cuánto vale la carga de 300 Ω en por unidad, en la base del circuito C (69 kV, 10 MVA)?",
+        "unidad": "pu",
+        "respuesta": 0.630,
+        "tolerancia": 0.005,
+        "formato": "%.3f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "En el circuito C: 300 Ω / Z base (69 kV, 10 MVA)", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 300, "kv_base": 69, "mva_base": 10}},
+          {"etiqueta": "Referida a B: 1200 Ω / Z base (138 kV, 10 MVA)", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 1200, "kv_base": 138, "mva_base": 10}}
+        ],
+        "explicacion": "La carga da 0.63 pu en el circuito C y también en el B (y en el A): la selección de bases con la relación de los transformadores hace que la impedancia por unidad sea la misma en todas las partes del sistema."
+      }
+    },
+    {
+      "id": "leccion_12",
+      "numero": "Lección 12",
+      "problema_id": "ejemplo_6_4",
+      "numero_libro": "Ejemplo 6.4",
+      "titulo": "Diagrama de reactancias en por unidad de un generador, una línea y dos motores",
+      "tema": "Por unidad · diagrama de reactancias",
+      "objetivo": "Elegir la base en el generador, determinar las bases de las otras partes y cambiar a esa base las reactancias de transformadores, línea y motores.",
+      "enunciado": "Un generador trifásico de 30 000 kVA y 13.8 kV tiene una reactancia subtransitoria del 15 %. El generador alimenta a dos motores a través de una línea de transporte, con transformadores en ambos extremos (figura 6.9). Los motores tienen como entradas nominales 20 000 y 10 000 kVA, ambos a 12.5 kV, con X'' = 20 %. El transformador trifásico T1 tiene como valores nominales 35 000 kVA, 13.2 Δ–115 Y kV, con reactancia de dispersión del 10 %. El transformador T2 está compuesto de tres transformadores monofásicos, cada uno especificado como 10 000 kVA 12.5–67 kV con reactancia de dispersión del 10 %. La reactancia en serie de la línea de transmisión es 80 Ω. Dibuje el diagrama de reactancia con todas las reactancias en por unidad. Elija la especificación del generador como base en el circuito del generador.",
+      "resultado_libro": "Base: 30 MVA, 13.8 kV en el generador. Bases: 13.8 kV (generador), 120 kV (línea) y 12.9 kV (motores). Generador X'' = 0.15 pu (dato de placa). T1: X = 0.0784 pu; T2: X = 0.0940 pu; línea: X = 0.167 pu; motor 1: X = 0.282 pu; motor 2: X = 0.563 pu.",
+      "tabla_libro": {
+        "columnas": ["Elemento", "Reactancia (pu)"],
+        "filas": [
+          ["Generador (base 30 MVA, 13.8 kV)", "j0.15"],
+          ["Transformador T1", "j0.0784"],
+          ["Línea de transmisión (80 Ω)", "j0.167"],
+          ["Transformador T2", "j0.0939"],
+          ["Motor 1 (20 000 kVA, 12.5 kV)", "j0.282"],
+          ["Motor 2 (10 000 kVA, 12.5 kV)", "j0.563"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Ejemplo 6.4", "archivo": "ejercicios/capturas/ficha_ejemplo_6_4.png", "pie": "Ejemplo 6.4: unifilar generador–T1–línea–T2–motores con los datos de placa (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota la base pedida (la placa del generador: 30 MVA, 13.8 kV) y los datos de cada equipo."},
+        {"donde": "Fórmula: bases en cada parte del sistema", "accion": "Multiplica la tensión base por la relación de los transformadores: línea 13.8·(115/13.2) = 120 kV; motores 120·(12.5/116) = 12.9 kV."},
+        {"donde": "Practica aquí → botón «Calcular X del motor 1»", "accion": "El programa cambia la reactancia del motor 1 (20 MVA, 12.5 kV) a la base común de 30 MVA y 12.9 kV."},
+        {"donde": "Tu respuesta", "accion": "Escribe X'' del motor 1 en pu y pulsa «✅ Comprobar respuesta». La respuesta es 0.282 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Compara el cambio de base con el camino de los ohmios (X real entre Z base)."}
+      ],
+      "pista": "El transformador T2 son tres unidades de 10 MVA: como banco trifásico vale 30 MVA y su relación de línea es 12.5–116 kV (67·√3 ≈ 116).",
+      "explicacion": "La base de 30 MVA y 12.9 kV en los motores hace que el motor 1 pase de 0.20 pu (en 20 MVA, 12.5 kV) a 0.282 pu. El motor 2, de menos MVA, queda con 0.563 pu: su reactancia es mayor en la base común.",
+      "pasos_libro": [
+        {
+          "titulo": "Elige la base en el circuito del generador",
+          "detalle": "El libro toma la placa del generador: 30 MVA y 13.8 kV. La reactancia del generador ya está en esa base: X'' = 0.15 pu.",
+          "formula": "Base: 30 000 kVA, 13.8 kV\nX generador = 0.15 pu",
+          "latex": ["S_{\\text{base}} = 30\\,000\\ \\text{kVA},\\quad V_{\\text{base}} = 13.8\\ \\text{kV}", "X_{\\text{generador}} = 0.15\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Calcula las bases de las otras partes",
+          "detalle": "La tensión base de la línea sale de la relación de T1 (13.2–115 kV) y la de los motores de la relación del banco T2 (12.5–116 kV).",
+          "formula": "V base línea = 13.8 · (115 / 13.2) = 120 kV\nV base motores = 120 · (12.5 / 116) = 12.9 kV",
+          "latex": ["V_{\\text{línea}} = 13.8\\,\\frac{115}{13.2} = 120\\ \\text{kV}", "V_{\\text{motores}} = 120\\,\\frac{12.5}{116} = 12.9\\ \\text{kV}"]
+        },
+        {
+          "titulo": "Cambia la reactancia de T1 a la base de 30 MVA",
+          "detalle": "T1 tiene 35 MVA de placa; se pasa a 30 MVA y a la tensión 13.8 kV.",
+          "formula": "X T1 = 0.10 · (30 / 35) · (13.2 / 13.8)² = 0.0784 pu",
+          "latex": "X_{T1} = 0.10 \\left( \\frac{30}{35} \\right) \\left( \\frac{13.2}{13.8} \\right)^{2} = 0.0784\\ \\text{pu}"
+        },
+        {
+          "titulo": "Cambia la reactancia de T2",
+          "detalle": "El banco T2 ya tiene 30 MVA (3 × 10 MVA); se cambia la tensión de 12.5 kV a la base de 12.9 kV.",
+          "formula": "X T2 = 0.10 · (30 / 30) · (12.5 / 12.9)² = 0.0940 pu",
+          "latex": "X_{T2} = 0.10 \\left( \\frac{30}{30} \\right) \\left( \\frac{12.5}{12.9} \\right)^{2} = 0.0940\\ \\text{pu}"
+        },
+        {
+          "titulo": "Reactancia de la línea de transmisión",
+          "detalle": "Con la ec. (6.11): Z base = 120² / 30 = 480 Ω; la reactancia es 80 Ω.",
+          "formula": "Z base línea = 120² / 30 = 480 Ω\nX línea = 80 / 480 = 0.167 pu",
+          "latex": ["Z_{\\text{base, línea}} = \\frac{120^{2}}{30} = 480\\ \\Omega", "X_{\\text{línea}} = \\frac{80}{480} = 0.167\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Reactancias de los motores",
+          "detalle": "Se cambia cada reactancia (0.20 pu en su placa) a la base común de 30 MVA y 12.9 kV.",
+          "formula": "X motor 1 = 0.20 · (30 / 20) · (12.5 / 12.9)² = 0.282 pu\nX motor 2 = 0.20 · (30 / 10) · (12.5 / 12.9)² = 0.563 pu",
+          "latex": ["X_{\\text{motor 1}} = 0.20 \\left( \\frac{30}{20} \\right) \\left( \\frac{12.5}{12.9} \\right)^{2} = 0.282\\ \\text{pu}", "X_{\\text{motor 2}} = 0.20 \\left( \\frac{30}{10} \\right) \\left( \\frac{12.5}{12.9} \\right)^{2} = 0.563\\ \\text{pu}"]
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular X del motor 1",
+        "calculo": {
+          "operacion": "cambio_base",
+          "parametros": {"z_pu": 0.20, "kv_dado": 12.5, "mva_dado": 20, "kv_nuevo": 12.9, "mva_nuevo": 30}
+        },
+        "pregunta": "¿Cuánto vale la reactancia X'' del motor 1 (20 000 kVA, 12.5 kV) en la base de 30 MVA y 12.9 kV, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.282,
+        "tolerancia": 0.003,
+        "formato": "%.3f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Fórmula del libro (ec. 6.13)", "operacion": "cambio_base", "parametros": {"z_pu": 0.20, "kv_dado": 12.5, "mva_dado": 20, "kv_nuevo": 12.9, "mva_nuevo": 30}},
+          {"etiqueta": "Por ohmios: X / Z base (12.9 kV, 30 MVA)", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 1.5625, "kv_base": 12.9, "mva_base": 30}}
+        ],
+        "explicacion": "El motor 1 tiene X = 0.20 · 12.5² / 20 = 1.5625 Ω. Con la impedancia base de 12.9 kV y 30 MVA (5.547 Ω) queda X'' = 0.282 pu, igual que con la ec. (6.13)."
+      }
+    },
+    {
+      "id": "leccion_13",
+      "numero": "Lección 13",
+      "problema_id": "ejemplo_6_5",
+      "numero_libro": "Ejemplo 6.5",
+      "titulo": "Tensión en los terminales del generador (ejemplo 6.4)",
+      "tema": "Por unidad · cálculo de tensión con el diagrama de reactancias",
+      "objetivo": "Usar el diagrama de reactancias en por unidad del ejemplo 6.4 para calcular la tensión en los terminales del generador.",
+      "enunciado": "Si los motores del ejemplo 6.4 tienen entradas de 16 000 y 8 000 kW, respectivamente, a 12.5 kV y ambos operan con factor de potencia unitario, encuentre el voltaje en los terminales del generador.",
+      "resultado_libro": "V motores = 12.5 / 12.9 = 0.969 pu; P total = 24 000 kW = 24 MW → 0.8 pu en la base de 30 MVA; I = 0.8 / 0.969 = 0.826 pu en fase con V. V generador = 0.969 + j·0.826·(0.0784 + 0.167 + 0.094) = 0.969 + j0.280 = 1.009∠16.1° pu. En kV: 1.009 · 13.8 = 13.92 kV.",
+      "tabla_libro": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["V en los motores", "0.969 pu (12.5 kV)"],
+          ["P total de los motores", "24 000 kW = 0.8 pu"],
+          ["Corriente", "0.826 pu"],
+          ["X total (T1 + línea + T2)", "j0.3394 pu"],
+          ["V en el generador", "0.969 + j0.280 pu = 1.009∠16.1° pu"],
+          ["Tensión terminal del generador", "13.92 kV"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Ejemplo 6.5", "archivo": "ejercicios/capturas/ficha_ejemplo_6_5.png", "pie": "Ejemplo 6.5: misma red del ejemplo 6.4 con 16 000 y 8 000 kW en los motores (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Usa las reactancias en pu del ejemplo 6.4 y anota la potencia de cada motor: 16 000 y 8 000 kW."},
+        {"donde": "Fórmula: tensión base en los motores", "accion": "La tensión del ejemplo está a 12.5 kV, pero la base del diagrama es 12.9 kV: V = 12.5 / 12.9 = 0.969 pu."},
+        {"donde": "Practica aquí → botón «Calcular la tensión del generador»", "accion": "El programa calcula la corriente en pu y suma la caída de tensión en las tres reactancias."},
+        {"donde": "Tu respuesta", "accion": "Escribe la tensión terminal del generador en kV y pulsa «✅ Comprobar respuesta». La respuesta es 13.92 kV."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Compara el módulo (1.009 pu), el ángulo (16.1°) y el valor en kV (13.92 kV)."}
+      ],
+      "pista": "Los dos motores suman 24 000 kW. En la base de 30 MVA eso es 0.8 pu. Como el factor de potencia es 1, la corriente vale P / V y está en fase con la tensión.",
+      "explicacion": "La tensión en el generador es mayor que la de los motores porque debe cubrir la caída reactiva de T1, la línea y T2: 0.969 + j0.280 = 1.009 pu. En kV: 1.009 × 13.8 = 13.92 kV.",
+      "pasos_libro": [
+        {
+          "titulo": "Pasa la tensión de los motores a por unidad",
+          "detalle": "La tensión real es 12.5 kV y la tensión base del circuito de los motores (ejemplo 6.4) es 12.9 kV.",
+          "formula": "V motores = 12.5 / 12.9 = 0.969 pu",
+          "latex": "V_{\\text{motores}} = \\frac{12.5}{12.9} = 0.969\\ \\text{pu}"
+        },
+        {
+          "titulo": "Calcula la potencia total y la corriente",
+          "detalle": "Los motores toman 16 000 + 8 000 = 24 000 kW = 24 MW. En la base de 30 MVA: 24/30 = 0.8 pu. Con factor de potencia 1, I está en fase con V.",
+          "formula": "P = 24 000 kW / 30 000 kVA = 0.8 pu\nI = P / V = 0.8 / 0.969 = 0.826 pu",
+          "latex": ["P = \\frac{24\\,000}{30\\,000} = 0.8\\ \\text{pu}", "I = \\frac{P}{V} = \\frac{0.8}{0.969} = 0.826\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Suma las reactancias del camino generador–motores",
+          "detalle": "Entre el generador y los motores están T1, la línea y T2, en serie.",
+          "formula": "X total = 0.0784 + 0.167 + 0.094 = 0.3394 pu",
+          "latex": "X_{\\text{total}} = 0.0784 + 0.167 + 0.094 = 0.3394\\ \\text{pu}"
+        },
+        {
+          "titulo": "Calcula la tensión en los terminales del generador",
+          "detalle": "V generador = V motores + j·I·X total. Se toma V motores como referencia (0°).",
+          "formula": "V generador = 0.969 + j · 0.826 · 0.3394\n           = 0.969 + j0.280 = 1.009∠16.1° pu",
+          "latex": ["V_{\\text{generador}} = 0.969 + j\\,(0.826)(0.3394)", "V_{\\text{generador}} = 0.969 + j0.280 = 1.009\\angle 16.1^{\\circ}\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Convierte la tensión a kV",
+          "detalle": "La tensión base del circuito del generador es 13.8 kV.",
+          "formula": "V terminal = 1.009 · 13.8 = 13.92 kV",
+          "latex": "V_{\\text{terminal}} = 1.009 \\cdot 13.8 = 13.92\\ \\text{kV}"
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular la tensión del generador",
+        "calculo": {
+          "operacion": "tension_terminal",
+          "parametros": {"v_carga_pu": 0.968992, "p_carga_pu": 0.8, "xs": [0.0784, 0.167, 0.094], "kv_base": 13.8},
+          "magnitud": "kv"
+        },
+        "pregunta": "¿Cuánto vale la tensión en los terminales del generador, en kV?",
+        "unidad": "kV",
+        "respuesta": 13.92,
+        "tolerancia": 0.05,
+        "formato": "%.2f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Tensión del generador en kV", "operacion": "tension_terminal", "parametros": {"v_carga_pu": 0.968992, "p_carga_pu": 0.8, "xs": [0.0784, 0.167, 0.094], "kv_base": 13.8}, "magnitud": "kv", "esperado": 13.92},
+          {"etiqueta": "Módulo de V generador (pu)", "operacion": "tension_terminal", "parametros": {"v_carga_pu": 0.968992, "p_carga_pu": 0.8, "xs": [0.0784, 0.167, 0.094], "kv_base": 13.8}, "magnitud": "modulo", "esperado": 1.0087},
+          {"etiqueta": "Ángulo de V generador (°)", "operacion": "tension_terminal", "parametros": {"v_carga_pu": 0.968992, "p_carga_pu": 0.8, "xs": [0.0784, 0.167, 0.094], "kv_base": 13.8}, "magnitud": "angulo", "esperado": 16.13}
+        ],
+        "explicacion": "El programa obtiene V = 0.969 + j0.280 = 1.009∠16.13° pu, que equivale a 13.92 kV, igual que el libro. La tolerancia es 0.05 para que también se acepte el valor redondeado 13.9 kV."
+      }
+    },
+    {
+      "id": "leccion_14",
+      "numero": "Lección 14",
+      "problema_id": "ejemplo_6_6",
+      "numero_libro": "Ejemplo 6.6",
+      "titulo": "Transformador de tres devanados: circuito equivalente en estrella",
+      "tema": "Por unidad · transformadores de tres devanados (ec. 6.15)",
+      "objetivo": "Pasar las impedancias de ensayo de un transformador de tres devanados a una base común y obtener las impedancias de cada devanado del equivalente en estrella.",
+      "enunciado": "Los valores nominales trifásicos de un transformador de tres devanados son: primario conectado en estrella, 66 kV, 15 MVA; secundario conectado en estrella, 13.2 kV, 10 MVA; terciario conectado en triángulo, 2.3 kV, 5 MVA. Despreciando la resistencia, las impedancias de pérdida valen: Zps = 7 % sobre base de 15 MVA y 66 kV; Zpt = 9 % sobre base de 15 MVA y 66 kV; Zst = 8 % sobre base de 10 MVA y 13.2 kV. Determinar las impedancias por unidad del circuito equivalente conectado en estrella, para una base de 15 MVA y 66 kV en el circuito primario.",
+      "resultado_libro": "Con la base de 15 MVA en las tres partes, Zps = 0.07 y Zpt = 0.09 ya están en la base adecuada. Zst = 0.08 · 15/10 = 0.12 pu. Luego Zp = ½(0.07 + 0.09 − 0.12) = 0.02 pu; Zs = ½(0.07 + 0.12 − 0.09) = 0.05 pu; Zt = ½(0.09 + 0.12 − 0.07) = 0.07 pu.",
+      "tabla_libro": {
+        "columnas": ["Elemento", "Impedancia (pu)"],
+        "filas": [
+          ["Zps (15 MVA, 66 kV)", "j0.07"],
+          ["Zpt (15 MVA, 66 kV)", "j0.09"],
+          ["Zst (10 MVA, 13.2 kV)", "j0.08 → j0.12 en 15 MVA"],
+          ["Zp", "j0.02"],
+          ["Zs", "j0.05"],
+          ["Zt", "j0.07"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Ejemplo 6.6", "archivo": "ejercicios/capturas/ficha_ejemplo_6_6.png", "pie": "Ejemplo 6.6: transformador de tres devanados Y–Y–Δ y sus impedancias de ensayo (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota las tres impedancias de ensayo con su base: Zps y Zpt en 15 MVA, 66 kV; Zst en 10 MVA, 13.2 kV."},
+        {"donde": "Fórmula: ec. (6.13) y ec. (6.15)", "accion": "Primero pasa Zst a la base de 15 MVA. Después resuelve Zp, Zs y Zt con las ecuaciones del libro."},
+        {"donde": "Practica aquí → botón «Calcular Zp en por unidad»", "accion": "El programa cambia Zst a la base de 15 MVA y resuelve las tres ecuaciones de la estrella."},
+        {"donde": "Tu respuesta", "accion": "Escribe Zp en pu y pulsa «✅ Comprobar respuesta». La respuesta es 0.02 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Repite el cálculo en por ciento (7, 9 y 12) y divide entre 100."}
+      ],
+      "pista": "Zst está medida en la base de 10 MVA (la del terciario). Pasa primero a 15 MVA: 8 % · 15/10 = 12 %.",
+      "explicacion": "Zp = 0.02, Zs = 0.05 y Zt = 0.07 pu. Se comprueba: Zp + Zs = 0.07 = Zps; Zp + Zt = 0.09 = Zpt; Zs + Zt = 0.12 = Zst (ya en la base de 15 MVA).",
+      "pasos_libro": [
+        {
+          "titulo": "Bases del circuito equivalente",
+          "detalle": "Con la base de 15 MVA y 66 kV en el primario, las bases de los otros devanados salen de sus tensiones nominales: 13.2 kV (secundario) y 2.3 kV (terciario). La potencia base es la misma en las tres partes.",
+          "formula": "Base: 15 MVA; 66 kV (primario), 13.2 kV (secundario), 2.3 kV (terciario)",
+          "latex": ["S_{\\text{base}} = 15\\ \\text{MVA}", "V_p = 66\\ \\text{kV},\\quad V_s = 13.2\\ \\text{kV},\\quad V_t = 2.3\\ \\text{kV}"]
+        },
+        {
+          "titulo": "Pasa Zst a la base de 15 MVA",
+          "detalle": "Zps y Zpt están en la base de 15 MVA y 66 kV (no cambian). Zst está medida en la base de 10 MVA y 13.2 kV del secundario; solo cambia la potencia base.",
+          "formula": "Zst = 8 % · (13.2/13.2)² · (15/10) = 12 % = 0.12 pu",
+          "latex": "Z_{st} = 0.08 \\left( \\frac{13.2}{13.2} \\right)^{2} \\left( \\frac{15}{10} \\right) = 0.12\\ \\text{pu}"
+        },
+        {
+          "titulo": "Resuelve las ecuaciones (6.15)",
+          "detalle": "Las tres impedancias de ensayo son combinaciones de las impedancias de los devanados: Zps = Zp + Zs, Zpt = Zp + Zt, Zst = Zs + Zt.",
+          "formula": "Zp = ½ (Zps + Zpt − Zst) = ½ (0.07 + 0.09 − 0.12) = 0.02 pu\nZs = ½ (Zps + Zst − Zpt) = ½ (0.07 + 0.12 − 0.09) = 0.05 pu\nZt = ½ (Zpt + Zst − Zps) = ½ (0.09 + 0.12 − 0.07) = 0.07 pu",
+          "latex": ["Z_p = \\tfrac{1}{2}\\left( Z_{ps} + Z_{pt} - Z_{st} \\right) = \\tfrac{1}{2}(0.07 + 0.09 - 0.12) = 0.02\\ \\text{pu}", "Z_s = \\tfrac{1}{2}\\left( Z_{ps} + Z_{st} - Z_{pt} \\right) = \\tfrac{1}{2}(0.07 + 0.12 - 0.09) = 0.05\\ \\text{pu}", "Z_t = \\tfrac{1}{2}\\left( Z_{pt} + Z_{st} - Z_{ps} \\right) = \\tfrac{1}{2}(0.09 + 0.12 - 0.07) = 0.07\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Comprueba la solución",
+          "detalle": "Suma las impedancias de los devanados por pares y compara con los ensayos.",
+          "formula": "Zp + Zs = 0.02 + 0.05 = 0.07 = Zps\nZp + Zt = 0.02 + 0.07 = 0.09 = Zpt\nZs + Zt = 0.05 + 0.07 = 0.12 = Zst",
+          "latex": ["Z_p + Z_s = 0.07 = Z_{ps}", "Z_p + Z_t = 0.09 = Z_{pt}", "Z_s + Z_t = 0.12 = Z_{st}"]
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular Zp en por unidad",
+        "calculo": {
+          "operacion": "estrella_tres_devanados",
+          "parametros": {
+            "zps": 0.07,
+            "zpt": 0.09,
+            "zst": {"valor": 0.08, "kv_dado": 13.2, "mva_dado": 10, "kv_nuevo": 13.2, "mva_nuevo": 15},
+            "devanado": "p"
+          },
+          "magnitud": "p"
+        },
+        "pregunta": "¿Cuánto vale la impedancia del devanado primario, Zp, en la base de 15 MVA, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.02,
+        "tolerancia": 0.004,
+        "formato": "%.3f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Fórmula del libro (con Zst en la base de 15 MVA)", "operacion": "estrella_tres_devanados", "parametros": {"zps": 0.07, "zpt": 0.09, "zst": {"valor": 0.08, "kv_dado": 13.2, "mva_dado": 10, "kv_nuevo": 13.2, "mva_nuevo": 15}, "devanado": "p"}, "magnitud": "p"},
+          {"etiqueta": "En por ciento (7, 9 y 12 %) y luego a pu", "operacion": "estrella_tres_devanados", "parametros": {"zps": 7, "zpt": 9, "zst": 12, "por_ciento": true, "devanado": "p"}, "magnitud": "p"}
+        ],
+        "explicacion": "Las dos vías dan Zp = 0.02 pu. En el circuito equivalente, Zp + Zs = 0.07 = Zps, Zp + Zt = 0.09 = Zpt y Zs + Zt = 0.12 = Zst (en la base de 15 MVA)."
+      }
+    },
+    {
+      "id": "leccion_15",
+      "numero": "Lección 15",
+      "problema_id": "ejemplo_6_7",
+      "numero_libro": "Ejemplo 6.7",
+      "titulo": "Diagrama de impedancias con transformador de tres devanados, motor y carga",
+      "tema": "Por unidad · diagrama de impedancias completo",
+      "objetivo": "Completar el diagrama de impedancias del ejemplo 6.6 con la carga óhmica, el motor y la fuente de tensión constante, en la base de 15 MVA y 66 kV.",
+      "enunciado": "Una fuente de tensión constante (barra infinita) alimenta una carga óhmica pura de 5 MVA y 2.3 kV y a un motor síncrono de 7.5 MVA y 13.2 kV, con una reactancia subtransitoria de X'' = 20 %. La fuente está conectada al primario del transformador de tres devanados descrito en el ejemplo 6.6. El motor y la carga óhmica están conectados al secundario y al terciario del transformador. Dibujar el diagrama de impedancias por unidad, para una base de 66 kV y 15 MVA en el primario.",
+      "resultado_libro": "Transformador (ejemplo 6.6): Zp = j0.02, Zs = j0.05 y Zt = j0.07 pu. Carga: 1.0 pu sobre 5 MVA y 2.3 kV → R = 1.0 · 15/5 = 3.0 pu en la base de 15 MVA. Motor: X'' = 0.20 pu sobre 7.5 MVA y 13.2 kV → X'' = 0.20 · 15/7.5 = 0.40 pu en la base de 15 MVA. La fuente de tensión constante es un generador sin impedancia interna (barra infinita).",
+      "tabla_libro": {
+        "columnas": ["Elemento", "Impedancia (pu)"],
+        "filas": [
+          ["Transformador: Zp", "j0.02"],
+          ["Transformador: Zs", "j0.05"],
+          ["Transformador: Zt", "j0.07"],
+          ["Carga óhmica (5 MVA, 2.3 kV)", "3.0 + j0"],
+          ["Motor (7.5 MVA, 13.2 kV, X'' = 20 %)", "j0.40"],
+          ["Fuente de tensión constante", "0 (barra infinita)"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Ejemplo 6.7", "archivo": "ejercicios/capturas/ficha_ejemplo_6_7.png", "pie": "Ejemplo 6.7: transformador de tres devanados con la carga óhmica y el motor en el secundario y el terciario (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota la base pedida (15 MVA, 66 kV en el primario) y la placa de la carga y del motor."},
+        {"donde": "Fórmula: bases de cada devanado", "accion": "Con 15 MVA en todo el sistema, las bases son 66 kV (primario), 13.2 kV (secundario) y 2.3 kV (terciario)."},
+        {"donde": "Practica aquí → botón «Calcular la carga en pu»", "accion": "El programa cambia la resistencia de la carga (1.0 pu en 5 MVA y 2.3 kV) a la base de 15 MVA."},
+        {"donde": "Tu respuesta", "accion": "Escribe la resistencia de la carga en pu y pulsa «✅ Comprobar respuesta». La respuesta es 3.0 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Comprueba también la reactancia del motor (0.40 pu) y el camino de los ohmios para la carga."}
+      ],
+      "pista": "La carga es de 1.0 pu sobre 5 MVA y 2.3 kV. La base nueva es 15 MVA con la misma tensión (2.3 kV): el factor de tensión vale 1 y el factor de potencia es 15/5 = 3.",
+      "explicacion": "La carga vale 3.0 pu y el motor 0.40 pu en la base de 15 MVA. El diagrama queda: fuente ideal → Zp → nodo; desde el nodo, Zs en serie con el motor (j0.40) y Zt en serie con la carga (3.0).",
+      "pasos_libro": [
+        {
+          "titulo": "Bases en cada parte del sistema",
+          "detalle": "La base de potencia es 15 MVA en todo el sistema. Las tensiones base son las nominales de cada devanado: 66 kV, 13.2 kV y 2.3 kV. El motor está en el secundario, a 13.2 kV.",
+          "formula": "Base: 15 MVA; 66 kV (primario), 13.2 kV (secundario/motor), 2.3 kV (terciario/carga)",
+          "latex": ["S_{\\text{base}} = 15\\ \\text{MVA}", "V_p = 66\\ \\text{kV},\\quad V_s = 13.2\\ \\text{kV},\\quad V_t = 2.3\\ \\text{kV}"]
+        },
+        {
+          "titulo": "Impedancias del transformador",
+          "detalle": "Son las del ejemplo 6.6, ya en la base de 15 MVA y 66 kV.",
+          "formula": "Zp = j0.02 pu   Zs = j0.05 pu   Zt = j0.07 pu",
+          "latex": "Z_p = j0.02,\\quad Z_s = j0.05,\\quad Z_t = j0.07\\ \\text{pu}"
+        },
+        {
+          "titulo": "Resistencia de la carga en la base de 15 MVA",
+          "detalle": "La carga es 1.0 pu sobre 5 MVA y 2.3 kV. Se cambia la potencia base a 15 MVA; la tensión base no cambia (2.3 kV).",
+          "formula": "R carga = 1.0 · (2.3 / 2.3)² · (15 / 5) = 3.0 pu",
+          "latex": "R_{\\text{carga}} = 1.0 \\left( \\frac{2.3}{2.3} \\right)^{2} \\left( \\frac{15}{5} \\right) = 3.0\\ \\text{pu}"
+        },
+        {
+          "titulo": "Reactancia del motor en la base de 15 MVA",
+          "detalle": "El motor es de 7.5 MVA y 13.2 kV con X'' = 20 %. La base del secundario es 13.2 kV (misma tensión).",
+          "formula": "X'' motor = 0.20 · (13.2 / 13.2)² · (15 / 7.5) = 0.40 pu",
+          "latex": "X''_{\\text{motor}} = 0.20 \\left( \\frac{13.2}{13.2} \\right)^{2} \\left( \\frac{15}{7.5} \\right) = 0.40\\ \\text{pu}"
+        },
+        {
+          "titulo": "Dibuja el diagrama (figura 6.12)",
+          "detalle": "La fuente de tensión constante es un generador sin impedancia interna. Desde el primario del transformador: Zp hasta el punto común; Zs en serie con el motor (j0.40) y Zt en serie con la carga (3.0).",
+          "formula": "Fuente ideal → Zp → nodo común → Zs → motor (j0.40)\n                           → Zt → carga (3.0 + j0)",
+          "latex": "\\text{Fuente ideal} \\rightarrow Z_p \\rightarrow \\text{nodo} \\rightarrow Z_s \\rightarrow \\text{motor}\\ (j0.40)"
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular la carga en pu",
+        "calculo": {
+          "operacion": "cambio_base",
+          "parametros": {"z_pu": 1.0, "kv_dado": 2.3, "mva_dado": 5, "kv_nuevo": 2.3, "mva_nuevo": 15}
+        },
+        "pregunta": "¿Cuánto vale la resistencia de la carga óhmica en la base de 15 MVA, en pu?",
+        "unidad": "pu",
+        "respuesta": 3.0,
+        "tolerancia": 0.05,
+        "formato": "%.2f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Fórmula del libro: 1.0 · (15/5)", "operacion": "cambio_base", "parametros": {"z_pu": 1.0, "kv_dado": 2.3, "mva_dado": 5, "kv_nuevo": 2.3, "mva_nuevo": 15}},
+          {"etiqueta": "Por ohmios: R / Z base (2.3 kV, 15 MVA)", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 1.058, "kv_base": 2.3, "mva_base": 15}},
+          {"etiqueta": "Reactancia del motor en la base de 15 MVA (dato del libro)", "operacion": "cambio_base", "parametros": {"z_pu": 0.20, "kv_dado": 13.2, "mva_dado": 7.5, "kv_nuevo": 13.2, "mva_nuevo": 15}, "esperado": 0.40}
+        ],
+        "explicacion": "La carga vale 3.0 pu (1.0 pu · 15/5): la resistencia real es 1.0 · 2.3²/5 = 1.058 Ω y la impedancia base de 15 MVA y 2.3 kV es 0.353 Ω. El motor vale 0.40 pu (0.20 · 15/7.5), como dice el libro."
+      }
+    },
+    {
+      "id": "leccion_16",
+      "numero": "Lección 16",
+      "problema_id": "problema_6_1",
+      "numero_libro": "Problema 6.1",
+      "titulo": "Dos generadores en paralelo sobre una base común",
+      "tema": "Por unidad · cambio de base y ramas en paralelo",
+      "objetivo": "Cambiar la reactancia subtransitoria de dos generadores a una base común y obtener la reactancia del generador equivalente en paralelo.",
+      "enunciado": "Dos generadores, conectados en paralelo a la misma barra, tienen reactancias subtransitorias de X'' = 10 %. El generador 1 es de 2 500 kVA, 2.4 kV y el 2, de 5 000 kVA, 2.4 kV. Determinar la reactancia por unidad de cada generador, tomando como valores base 15 MVA y 2.4 kV. Determinar la reactancia por unidad de un generador único equivalente a los dos en paralelo sobre base de 15 000 kVA, 2.4 kV.",
+      "resultado_libro": "X1 = 0.10 · 15/2.5 = 0.60 pu; X2 = 0.10 · 15/5 = 0.30 pu. En paralelo: X equivalente = 0.60 · 0.30 / (0.60 + 0.30) = 0.20 pu.",
+      "tabla_libro": {
+        "columnas": ["Generador", "X'' en la base de 15 MVA (pu)"],
+        "filas": [
+          ["Generador 1 (2 500 kVA, 2.4 kV, X'' = 10 %)", "0.60"],
+          ["Generador 2 (5 000 kVA, 2.4 kV, X'' = 10 %)", "0.30"],
+          ["Equivalente en paralelo", "0.20"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Problema 6.1", "archivo": "ejercicios/capturas/ficha_problema_6_1.png", "pie": "Problema 6.1: dos generadores en paralelo a la misma barra (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota la placa de cada generador y la base pedida: 15 MVA, 2.4 kV."},
+        {"donde": "Fórmula: ec. (6.13)", "accion": "La tensión no cambia (2.4 kV en ambos lados), así que solo actúa el factor de potencia base."},
+        {"donde": "Practica aquí → botón «Calcular X'' del generador 1»", "accion": "El programa pasa la reactancia del generador 1 a la base de 15 MVA."},
+        {"donde": "Tu respuesta", "accion": "Escribe X'' del generador 1 en pu y pulsa «✅ Comprobar respuesta». La respuesta es 0.60 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Mira también X'' del generador 2 (0.30 pu) y el paralelo de los dos (0.20 pu)."}
+      ],
+      "pista": "El generador de 2 500 kVA cambia de base por un factor 15 / 2.5 = 6; el de 5 000 kVA, por 15 / 5 = 3.",
+      "explicacion": "En la base común, el generador 1 vale 0.60 pu y el 2 vale 0.30 pu. El paralelo de los dos es 0.20 pu: el generador de 5 MVA aporta más y la reactancia equivalente baja.",
+      "pasos_libro": [
+        {
+          "titulo": "Toma la base común",
+          "detalle": "La base pedida es 15 MVA y 2.4 kV. La tensión de placa de los dos generadores es la misma (2.4 kV), así que el factor de tensión vale 1.",
+          "formula": "Base: 15 000 kVA, 2.4 kV\nX'' = 10 % = 0.10 pu en la placa de cada generador",
+          "latex": ["S_{\\text{base}} = 15\\,000\\ \\text{kVA},\\quad V_{\\text{base}} = 2.4\\ \\text{kV}", "X'' = 0.10\\ \\text{pu}\\ \\text{(en la placa)}"]
+        },
+        {
+          "titulo": "Cambia la reactancia de cada generador a la base común",
+          "detalle": "Se aplica la ec. (6.13) con los MVA de placa de cada generador.",
+          "formula": "X1 = 0.10 · (2.4/2.4)² · (15/2.5) = 0.60 pu\nX2 = 0.10 · (2.4/2.4)² · (15/5) = 0.30 pu",
+          "latex": ["X_1 = 0.10 \\left( \\frac{15}{2.5} \\right) = 0.60\\ \\text{pu}", "X_2 = 0.10 \\left( \\frac{15}{5} \\right) = 0.30\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Calcula la reactancia equivalente en paralelo",
+          "detalle": "Los dos generadores están conectados a la misma barra: sus reactancias están en paralelo.",
+          "formula": "X eq = X1 · X2 / (X1 + X2) = 0.60 · 0.30 / (0.60 + 0.30) = 0.20 pu",
+          "latex": "X_{\\text{eq}} = \\frac{X_1 X_2}{X_1 + X_2} = \\frac{0.60 \\cdot 0.30}{0.60 + 0.30} = 0.20\\ \\text{pu}"
+        },
+        {
+          "titulo": "Interpreta el resultado",
+          "detalle": "El generador equivalente de 15 MVA tiene X'' = 0.20 pu: es la reactancia que se pone en el diagrama de impedancias de la barra.",
+          "formula": "Generador equivalente: 15 MVA, 2.4 kV, X'' = 0.20 pu",
+          "latex": "\\text{Generador equivalente: } 15\\ \\text{MVA},\\ 2.4\\ \\text{kV},\\ X'' = 0.20\\ \\text{pu}"
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular X'' del generador 1",
+        "calculo": {
+          "operacion": "cambio_base",
+          "parametros": {"z_pu": 0.10, "kv_dado": 2.4, "mva_dado": 2.5, "kv_nuevo": 2.4, "mva_nuevo": 15}
+        },
+        "pregunta": "¿Cuánto vale X'' del generador 1 (2 500 kVA, 2.4 kV) en la base de 15 MVA y 2.4 kV, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.60,
+        "tolerancia": 0.01,
+        "formato": "%.2f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Generador 1: ec. (6.13)", "operacion": "cambio_base", "parametros": {"z_pu": 0.10, "kv_dado": 2.4, "mva_dado": 2.5, "kv_nuevo": 2.4, "mva_nuevo": 15}},
+          {"etiqueta": "Generador 1 por ohmios: X / Z base", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 0.2304, "kv_base": 2.4, "mva_base": 15}},
+          {"etiqueta": "Generador 2 en la misma base", "operacion": "cambio_base", "parametros": {"z_pu": 0.10, "kv_dado": 2.4, "mva_dado": 5, "kv_nuevo": 2.4, "mva_nuevo": 15}, "esperado": 0.30},
+          {"etiqueta": "Equivalente en paralelo de los dos", "operacion": "paralelo_reactancias", "parametros": {"valores": [{"valor": 0.10, "kv_dado": 2.4, "mva_dado": 2.5, "kv_nuevo": 2.4, "mva_nuevo": 15}, {"valor": 0.10, "kv_dado": 2.4, "mva_dado": 5, "kv_nuevo": 2.4, "mva_nuevo": 15}]}, "esperado": 0.20}
+        ],
+        "explicacion": "El generador 1 tiene X = 0.10 · 2.4² / 2.5 = 0.2304 Ω y la impedancia base de 15 MVA y 2.4 kV es 0.384 Ω: X'' = 0.60 pu. El generador 2 da 0.30 pu y el paralelo, 0.20 pu."
+      }
+    },
+    {
+      "id": "leccion_17",
+      "numero": "Lección 17",
+      "problema_id": "problema_6_3",
+      "numero_libro": "Problema 6.3",
+      "titulo": "Resistencia de carga en ohmios vista desde el lado de alta tensión",
+      "tema": "Por unidad · referir impedancias a través de un transformador",
+      "objetivo": "Calcular la resistencia de una carga trifásica óhmica en ohmios por fase y referirla al lado de alta tensión del transformador.",
+      "enunciado": "Un transformador trifásico de 5 000 kVA con valores nominales de 66–13.2 kV con sus terminales de alta y baja tensión conectados en Y, alimenta una carga resistiva de 4 000 kW a 13.2 kV. ¿Cuál es la resistencia de carga en ohmios tal como se mide de línea a neutro sobre el lado de alta tensión del transformador?",
+      "resultado_libro": "En el lado de 13.2 kV: R por fase = (13.2/√3)² / (4/3) = 13.2² / 4 = 43.56 Ω. Referida a 66 kV: R = 43.56 · (66/13.2)² = 43.56 · 25 = 1089 Ω.",
+      "tabla_libro": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["Transformador", "5 000 kVA, 66–13.2 kV, Y–Y"],
+          ["Carga resistiva", "4 000 kW a 13.2 kV"],
+          ["R por fase en el lado de 13.2 kV", "43.56 Ω"],
+          ["Relación (66/13.2)²", "25"],
+          ["R por fase vista desde 66 kV", "1089 Ω"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Problema 6.3", "archivo": "ejercicios/capturas/ficha_problema_6_3.png", "pie": "Problema 6.3: transformador trifásico Y–Y de 66–13.2 kV con carga resistiva de 4 000 kW (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota la placa del transformador (66–13.2 kV, Y–Y) y la carga: 4 000 kW a 13.2 kV."},
+        {"donde": "Fórmula: resistencia por fase", "accion": "Para una carga trifásica óhmica, R = (kV línea-línea)² / P(MW), que es igual a (V_LN)² / (P/3)."},
+        {"donde": "Practica aquí → botón «Calcular la resistencia en 66 kV»", "accion": "El programa calcula primero la resistencia en el lado de 13.2 kV y luego la refiere a 66 kV."},
+        {"donde": "Tu respuesta", "accion": "Escribe la resistencia por fase vista desde 66 kV, en ohmios, y pulsa «✅ Comprobar respuesta». La respuesta es 1089 Ω."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Comprueba el valor intermedio (43.56 Ω) y el paso de referir la impedancia (×25)."}
+      ],
+      "pista": "Primero halla R en el lado de baja con R = 13.2² / 4 = 43.56 Ω. Después multiplica por el cuadrado de la relación de tensiones (66/13.2)² = 25.",
+      "explicacion": "La resistencia por fase es 43.56 Ω medida en el lado de 13.2 kV. Vista desde el lado de 66 kV vale 43.56 · 25 = 1089 Ω: la relación de tensiones al cuadrado. Se comprueba con R' = 66² / 4 = 1089 Ω.",
+      "pasos_libro": [
+        {
+          "titulo": "Calcula la resistencia por fase en el lado de baja tensión",
+          "detalle": "La carga toma 4 MW a 13.2 kV. La potencia por fase es 4/3 MW y la tensión línea-neutro es 13.2/√3 kV.",
+          "formula": "R = (13.2 / √3)² / (4 / 3) = 13.2² / 4 = 43.56 Ω",
+          "latex": "R = \\frac{(13.2/\\sqrt{3})^{2}}{4/3} = \\frac{13.2^{2}}{4} = 43.56\\ \\Omega"
+        },
+        {
+          "titulo": "Refiere la resistencia al lado de alta tensión",
+          "detalle": "Al pasar del lado de 13.2 kV al de 66 kV, la impedancia se multiplica por el cuadrado de la relación de tensiones.",
+          "formula": "R' = 43.56 · (66 / 13.2)² = 43.56 · 25 = 1089 Ω",
+          "latex": "R' = 43.56 \\left( \\frac{66}{13.2} \\right)^{2} = 43.56 \\cdot 25 = 1089\\ \\Omega"
+        },
+        {
+          "titulo": "Comprueba directamente en el lado de alta",
+          "detalle": "La misma carga de 4 MW a 66 kV da la misma resistencia por fase.",
+          "formula": "R' = 66² / 4 = 1089 Ω",
+          "latex": "R' = \\frac{66^{2}}{4} = 1089\\ \\Omega"
+        },
+        {
+          "titulo": "Expresa la carga en por unidad (opcional)",
+          "detalle": "Con la base de placa del transformador (5 MVA, 66 kV): Z base = 66²/5 = 871.2 Ω y R = 1089/871.2 = 1.25 pu. En el lado de baja: 43.56/34.85 = 1.25 pu.",
+          "formula": "Z base (66 kV, 5 MVA) = 66² / 5 = 871.2 Ω\nR pu = 1089 / 871.2 = 1.25 pu",
+          "latex": ["Z_{\\text{base}} = \\frac{66^{2}}{5} = 871.2\\ \\Omega", "R_{\\text{pu}} = \\frac{1089}{871.2} = 1.25\\ \\text{pu}"]
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular la resistencia en 66 kV",
+        "calculo": {
+          "operacion": "carga_ohmica",
+          "parametros": {"p_mw": 4.0, "kv": 13.2, "kv_referencia": 66.0}
+        },
+        "pregunta": "¿Cuánto vale la resistencia de la carga, por fase, vista desde el lado de 66 kV, en ohmios?",
+        "unidad": "Ω",
+        "respuesta": 1089.0,
+        "tolerancia": 3.0,
+        "formato": "%.1f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Fórmula del libro: R en 66 kV", "operacion": "carga_ohmica", "parametros": {"p_mw": 4.0, "kv": 13.2, "kv_referencia": 66.0}},
+          {"etiqueta": "Paso 1: R en el lado de 13.2 kV", "operacion": "carga_ohmica", "parametros": {"p_mw": 4.0, "kv": 13.2}, "esperado": 43.56},
+          {"etiqueta": "Paso 2: referir 43.56 Ω de 13.2 a 66 kV", "operacion": "referir_ohmios", "parametros": {"z_ohm": 43.56, "kv_dado": 13.2, "kv_nuevo": 66.0}, "esperado": 1089.0}
+        ],
+        "explicacion": "En una carga trifásica óhmica, R por fase = kV²/P (kV línea-línea y P en MW). Los dos caminos dan 1089 Ω; en por unidad sobre la placa del transformador son 1.25 pu en ambos lados."
+      }
+    },
+    {
+      "id": "leccion_18",
+      "numero": "Lección 18",
+      "problema_id": "problema_6_7",
+      "numero_libro": "Problema 6.7",
+      "titulo": "Reactancias de generador y transformador en una base nueva (100 MVA, 220 kV)",
+      "tema": "Por unidad · cambio de base en un sistema con transformador",
+      "objetivo": "Determinar la tensión base del lado del generador a partir de la base de la línea y cambiar a esa base las reactancias del generador y del transformador.",
+      "enunciado": "Un generador de 25 000 kVA, 13.8 kV tiene X'' = 0.20 por unidad y está conectado a una línea de potencia a través de un transformador con valores nominales de 30 000 kVA, 13.8 Δ–230 Y kV con X = 0.08 por unidad. Si la base a usarse en los cálculos es 100 MVA, 220 kV para la línea de potencia, qué valores por unidad deben usarse para la reactancia del transformador y del generador.",
+      "resultado_libro": "Tensión base del lado del generador: 220 · 13.8/230 = 13.2 kV. X'' del generador = 0.20 · (13.8/13.2)² · (100/25) = 0.874 pu. X del transformador = 0.08 · (230/220)² · (100/30) = 0.291 pu.",
+      "tabla_libro": {
+        "columnas": ["Elemento", "Reactancia (pu) en 100 MVA, 220 kV"],
+        "filas": [
+          ["Generador (25 MVA, 13.8 kV, X'' = 0.20)", "j0.874"],
+          ["Transformador (30 MVA, 13.8–230 kV, X = 0.08)", "j0.291"],
+          ["Base del lado del generador", "13.2 kV"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Problema 6.7", "archivo": "ejercicios/capturas/ficha_problema_6_7.png", "pie": "Problema 6.7: generador conectado por un transformador Δ–Y a la línea de 230 kV, con base de 100 MVA y 220 kV (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota la base en la línea (100 MVA, 220 kV) y la placa del generador y del transformador."},
+        {"donde": "Fórmula: bases en cada lado del transformador", "accion": "La tensión base del generador sale de la relación del transformador: 220 · 13.8/230 = 13.2 kV. La potencia base (100 MVA) es la misma en ambos lados."},
+        {"donde": "Practica aquí → botón «Calcular X'' del generador»", "accion": "El programa cambia la reactancia del generador a la base de 100 MVA y 13.2 kV."},
+        {"donde": "Tu respuesta", "accion": "Escribe X'' del generador en pu y pulsa «✅ Comprobar respuesta». La respuesta es 0.874 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Comprueba también el camino de los ohmios y la reactancia del transformador (0.291 pu)."}
+      ],
+      "pista": "Primero calcula la tensión base del lado del generador: 220 · (13.8/230) = 13.2 kV. Después aplica la ec. (6.13) con 100/25.",
+      "explicacion": "El generador queda con X'' = 0.874 pu y el transformador con X = 0.291 pu en la base de 100 MVA. El transformador admite la conversión con las tensiones de cualquiera de sus dos lados: 230/220 o 13.8/13.2 dan el mismo resultado.",
+      "pasos_libro": [
+        {
+          "titulo": "Determina la base del lado del generador",
+          "detalle": "La línea tiene base de 100 MVA y 220 kV. La relación del transformador (13.8–230 kV) fija la tensión base del lado del generador.",
+          "formula": "V base generador = 220 · (13.8 / 230) = 13.2 kV\nS base = 100 MVA",
+          "latex": ["V_{\\text{base, gen}} = 220\\,\\frac{13.8}{230} = 13.2\\ \\text{kV}", "S_{\\text{base}} = 100\\ \\text{MVA}"]
+        },
+        {
+          "titulo": "Cambia la reactancia del generador a la base nueva",
+          "detalle": "El generador es de 25 MVA y 13.8 kV con X'' = 0.20 pu.",
+          "formula": "X'' gen = 0.20 · (13.8 / 13.2)² · (100 / 25) = 0.874 pu",
+          "latex": "X''_{\\text{gen}} = 0.20 \\left( \\frac{13.8}{13.2} \\right)^{2} \\left( \\frac{100}{25} \\right) = 0.874\\ \\text{pu}"
+        },
+        {
+          "titulo": "Cambia la reactancia del transformador a la base nueva",
+          "detalle": "El transformador es de 30 MVA, 13.8 Δ–230 Y kV, con X = 0.08 pu. Se cambia desde el lado de la línea (230 kV → 220 kV).",
+          "formula": "X tr = 0.08 · (230 / 220)² · (100 / 30) = 0.291 pu",
+          "latex": "X_{\\text{tr}} = 0.08 \\left( \\frac{230}{220} \\right)^{2} \\left( \\frac{100}{30} \\right) = 0.291\\ \\text{pu}"
+        },
+        {
+          "titulo": "Comprueba el generador por el camino de los ohmios",
+          "detalle": "Con la base de placa: X = 0.20 · 13.8² / 25 = 1.5235 Ω. La impedancia base de 100 MVA y 13.2 kV es 1.7424 Ω.",
+          "formula": "X gen = 0.20 · 13.8² / 25 = 1.5235 Ω\nZ base = 13.2² / 100 = 1.7424 Ω\nX'' = 1.5235 / 1.7424 = 0.874 pu",
+          "latex": ["X_{\\text{gen}} = 0.20\\,\\frac{13.8^{2}}{25} = 1.5235\\ \\Omega", "Z_{\\text{base}} = \\frac{13.2^{2}}{100} = 1.7424\\ \\Omega", "X'' = \\frac{1.5235}{1.7424} = 0.874\\ \\text{pu}"]
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular X'' del generador",
+        "calculo": {
+          "operacion": "cambio_base",
+          "parametros": {"z_pu": 0.20, "kv_dado": 13.8, "mva_dado": 25, "kv_nuevo": 13.2, "mva_nuevo": 100}
+        },
+        "pregunta": "¿Cuánto vale X'' del generador en la base de 100 MVA y 13.2 kV, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.874,
+        "tolerancia": 0.004,
+        "formato": "%.3f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Generador: ec. (6.13)", "operacion": "cambio_base", "parametros": {"z_pu": 0.20, "kv_dado": 13.8, "mva_dado": 25, "kv_nuevo": 13.2, "mva_nuevo": 100}},
+          {"etiqueta": "Generador por ohmios: X / Z base (13.2 kV, 100 MVA)", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 1.52352, "kv_base": 13.2, "mva_base": 100}},
+          {"etiqueta": "Transformador desde el lado de 230 kV", "operacion": "cambio_base", "parametros": {"z_pu": 0.08, "kv_dado": 230, "mva_dado": 30, "kv_nuevo": 220, "mva_nuevo": 100}, "esperado": 0.291}
+        ],
+        "explicacion": "El generador da 0.874 pu por los dos caminos. El transformador da 0.291 pu desde el lado de 230 kV y también desde el de 13.8 kV: la base del generador se eligió con la relación del transformador."
+      }
+    },
+    {
+      "id": "leccion_19",
+      "numero": "Lección 19",
+      "problema_id": "problema_6_17",
+      "numero_libro": "Problema 6.17",
+      "titulo": "Equivalente de Thévenin del sistema exterior a partir de los MVA de cortocircuito",
+      "tema": "Por unidad · MVA de cortocircuito y equivalente de Thévenin (ec. 6.20)",
+      "objetivo": "Representar un sistema de potencia exterior por su equivalente de Thévenin (una fuente y una reactancia en serie) a partir de los MVA de cortocircuito de la barra.",
+      "enunciado": "En una barra de 230 kV de un sistema de potencia los MVA de corto circuito son 500. Se desea efectuar los cálculos para una planta industrial que se alimente de esta barra. Si la base de voltaje para los cálculos sobre el lado de alta tensión del transformador que conecta la barra a la planta es de 220 kV, 20 MVA, ¿cuáles son los valores por unidad de la reactancia en serie y la tensión del generador del equivalente Thévenin del sistema de potencia?",
+      "resultado_libro": "X de Thévenin = kV² / MVAsc = 230² / 500 = 105.8 Ω. Z base = 220² / 20 = 2420 Ω. X = 105.8 / 2420 = 0.0437 pu (ec. 6.20: 20/500 · (230/220)² = 0.0437). Tensión del equivalente de Thévenin: 1.0 pu.",
+      "tabla_libro": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["MVA de cortocircuito en la barra de 230 kV", "500 MVA"],
+          ["X de Thévenin en ohmios", "105.8 Ω"],
+          ["Base: 20 MVA, 220 kV", "Z base = 2420 Ω"],
+          ["Reactancia en serie (pu)", "0.0437 pu"],
+          ["Tensión del generador equivalente", "1.0 pu"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Problema 6.17", "archivo": "ejercicios/capturas/ficha_problema_6_17.png", "pie": "Problema 6.17: barra de 230 kV con 500 MVA de cortocircuito y base de 20 MVA y 220 kV (ficha generada por el simulador)."}
+      ],
+      "flujo": [
+        {"donde": "Enunciado del libro (esta lección)", "accion": "Anota la tensión nominal de la barra (230 kV), los MVA de cortocircuito (500) y la base nueva (20 MVA, 220 kV)."},
+        {"donde": "Fórmula: ec. (6.20) y definición de X con los MVA de cortocircuito", "accion": "X en ohmios = kV² / MVAsc; después divide entre la impedancia base de la base nueva."},
+        {"donde": "Practica aquí → botón «Calcular X de Thévenin»", "accion": "El programa calcula la reactancia en ohmios, la impedancia base y la reactancia en pu."},
+        {"donde": "Tu respuesta", "accion": "Escribe la reactancia en serie del equivalente en pu y pulsa «✅ Comprobar respuesta». La respuesta es 0.0437 pu."},
+        {"donde": "🔎 Comprobación con otros métodos", "accion": "Compara la ec. (6.20) con el camino de los ohmios. La tensión del equivalente es 1.0 pu."}
+      ],
+      "pista": "X (Ω) = (230 kV)² / 500 MVA. Luego divide entre Z base = (220 kV)² / 20 MVA.",
+      "explicacion": "El equivalente de Thévenin es una fuente de 1.0 pu en serie con j0.0437 pu. La reactancia es pequeña porque el sistema exterior es fuerte (500 MVA de cortocircuito frente a 20 MVA de base).",
+      "pasos_libro": [
+        {
+          "titulo": "Calcula la reactancia de Thévenin en ohmios",
+          "detalle": "Los MVA de cortocircuito relacionan la tensión nominal de la barra con la reactancia del sistema exterior: MVAsc = kV² / X.",
+          "formula": "X = 230² / 500 = 105.8 Ω",
+          "latex": "X = \\frac{230^{2}}{500} = 105.8\\ \\Omega"
+        },
+        {
+          "titulo": "Calcula la impedancia base de la planta",
+          "detalle": "La base en el lado de alta del transformador de la planta es 20 MVA y 220 kV.",
+          "formula": "Z base = 220² / 20 = 2420 Ω",
+          "latex": "Z_{\\text{base}} = \\frac{220^{2}}{20} = 2420\\ \\Omega"
+        },
+        {
+          "titulo": "Pasa la reactancia a por unidad",
+          "detalle": "Divide la reactancia en ohmios entre la impedancia base (o usa directamente la ec. 6.20).",
+          "formula": "X pu = 105.8 / 2420 = 0.0437 pu\nX pu = (20 / 500) · (230 / 220)² = 0.0437 pu",
+          "latex": ["X_{\\text{pu}} = \\frac{105.8}{2420} = 0.0437\\ \\text{pu}", "X_{\\text{pu}} = \\frac{20}{500} \\left( \\frac{230}{220} \\right)^{2} = 0.0437\\ \\text{pu}"]
+        },
+        {
+          "titulo": "Escribe el equivalente de Thévenin",
+          "detalle": "La fuente de tensión del equivalente es la tensión nominal de la barra (1.0 pu) y la reactancia en serie es j0.0437 pu. El sistema exterior se representa así en el diagrama de la planta.",
+          "formula": "E Thévenin = 1.0 pu   X Thévenin = j0.0437 pu",
+          "latex": "E_{\\text{Th}} = 1.0\\ \\text{pu},\\qquad X_{\\text{Th}} = j0.0437\\ \\text{pu}"
+        }
+      ],
+      "reto": {
+        "tipo": "por_unidad",
+        "boton": "▶️ Calcular X de Thévenin",
+        "calculo": {
+          "operacion": "thevenin_cortocircuito",
+          "parametros": {"mva_sc": 500, "kv_nominal": 230, "kv_base": 220, "mva_base": 20}
+        },
+        "pregunta": "¿Cuánto vale la reactancia en serie del equivalente de Thévenin en la base de 20 MVA y 220 kV, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.0437,
+        "tolerancia": 0.0005,
+        "formato": "%.4f"
+      },
+      "verificacion": {
+        "tipo": "por_unidad",
+        "comprobaciones": [
+          {"etiqueta": "Fórmula del libro (ec. 6.20)", "operacion": "thevenin_cortocircuito", "parametros": {"mva_sc": 500, "kv_nominal": 230, "kv_base": 220, "mva_base": 20}},
+          {"etiqueta": "Por ohmios: X = 105.8 Ω entre Z base = 2420 Ω", "operacion": "ohm_a_pu", "parametros": {"z_ohm": 105.8, "kv_base": 220, "mva_base": 20}}
+        ],
+        "explicacion": "Los dos caminos dan 0.0437 pu. La fuente del equivalente de Thévenin es 1.0 pu (la tensión nominal de la barra). Si la tensión base fuera 230 kV, los MVA de cortocircuito coincidirían con los de la base y X sería 20/500 = 0.04 pu; con 220 kV hay que corregir por (230/220)²."
+      }
+    }
+  ]
+}

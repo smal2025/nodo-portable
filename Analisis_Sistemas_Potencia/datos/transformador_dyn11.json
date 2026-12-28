@@ -1,0 +1,13 @@
+{
+  "nombre": "Transformador Dyn11: bloqueo de secuencia cero",
+  "base_mva": 100.0,
+  "barras": [
+    {"id": 1, "tipo": "slack", "vm": 1.0, "conexion": "yn", "r1": 0.0, "x1": 0.2, "r2": 0.0, "x2": 0.2, "r0": 0.0, "x0": 0.05},
+    {"id": 2, "tipo": "pq", "pd": 0.2, "qd": 0.05}
+  ],
+  "lineas": [
+    {"desde": 1, "hacia": 2, "r": 0.005, "x": 0.1, "r2": 0.005, "x2": 0.1, "r0": 0.005, "x0": 0.1,
+     "tipo": "transformador", "conexion_desde": "d", "conexion_hacia": "yn", "grupo_conexion": "Dyn11",
+     "tap": 1.0, "shift": -30.0, "rn_hacia": 0.0, "xn_hacia": 0.01, "limite_mva": 50.0}
+  ]
+}

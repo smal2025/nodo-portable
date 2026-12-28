@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-08T00:00:00-05:00",
+  "ejercicios": [
+    {
+      "id": "caso_3barras",
+      "titulo": "Sistema de 3 barras (ejercicio de clase)",
+      "fuente": "Material del curso (nr3.py)",
+      "tema": "Flujo de potencia y Ybus",
+      "archivo": "datos/caso_3barras.json",
+      "referencia": {
+        "vm": [
+          1.02,
+          0.97211,
+          0.92659
+        ],
+        "va_grados": [
+          0.0,
+          -4.1376,
+          -7.1734
+        ],
+        "nota": "Solución de referencia del programa nr3.py"
+      }
+    },
+    {
+      "id": "ieee9",
+      "titulo": "IEEE 9 barras (WSCC)",
+      "fuente": "Caso de referencia IEEE / pandapower",
+      "tema": "Flujo de potencia",
+      "archivo": "datos/ieee9.json"
+    },
+    {
+      "id": "ejemplo_fallas",
+      "titulo": "Sistema de 4 barras (estudio de fallas)",
+      "fuente": "Capítulo VI — Fallas (material del curso)",
+      "tema": "Fallas y cortocircuito",
+      "archivo": "datos/ejemplo_fallas.json"
+    },
+    {
+      "id": "ejercicio_5barras",
+      "titulo": "Ejercicio 5 barras",
+      "fuente": "Grainger & Stevenson (1996), tablas 8.2 y 8.3",
+      "tema": "Flujo de potencia",
+      "archivo": "datos/ejercicio_5barras.json",
+      "referencia": {
+        "vm": [
+          1.02,
+          0.9548,
+          1.04,
+          0.9235,
+          0.9931
+        ],
+        "va_grados": [
+          0.0,
+          -3.94,
+          2.0,
+          -8.0,
+          -2.07
+        ],
+        "nota": "Solución publicada; el ángulo de la barra 5 es -2.07 grados"
+      }
+    },
+    {
+      "id": "ejemplo_7_1",
+      "titulo": "Ejemplo 7.1 — sistema matricial Y·V = I (4 barras)",
+      "fuente": "Caso matricial y resultados proporcionados por el usuario; numeración dependiente de la edición",
+      "tema": "Ybus y ecuaciones nodales",
+      "archivo": "datos/ejemplo_7_1.json",
+      "metodo_recomendado": "Fuentes de corriente (Y·V = I)",
+      "referencia": {
+        "vm": [
+          0.97504866,
+          0.97280906,
+          0.99413709,
+          0.95340509
+        ],
+        "va_grados": [
+          -17.7834105,
+          -18.01824635,
+          -15.88723849,
+          -20.18025574
+        ],
+        "nota": "Referencia numérica proporcionada por el usuario; ecuación Y·V=I, no flujo PQ/PV."
+      }
+    },
+    {
+      "id": "ejemplo_9_2",
+      "titulo": "Ejemplo 9.2 (Stevenson, cap. 9) — Sistema de 4 barras Abedul–Olmo–Pino–Arce",
+      "fuente": "Stevenson, capítulo 9 (figura 9.4 y tablas 9.2 a 9.4)",
+      "tema": "Flujo de potencia",
+      "archivo": "datos/ejemplo_9_2.json",
+      "referencia": {
+        "vm": [
+          1.0,
+          0.982,
+          0.969,
+          1.02
+        ],
+        "va_grados": [
+          0.0,
+          -0.976,
+          -1.872,
+          1.523
+        ],
+        "nota": "Figura 9.4: solución de flujos de potencia por Newton-Raphson"
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "capitulo": 8,
+  "titulo": "Estudios de cargas",
+  "fuente": "W. D. Stevenson, Análisis de Sistemas Eléctricos de Potencia, 2.ª ed., capítulo 8",
+  "caso_base": "ejercicio_5barras",
+  "nota_general": "Los problemas 8.1 a 8.8 utilizan el sistema de 5 barras del ejemplo 8.1 (tablas 8.1 y 8.2). Los resultados marcados como «calculado» se obtuvieron con este programa aplicando una iteración de Gauss-Seidel en el orden indicado y sin factores de aceleración.",
+  "problemas": [
+    {
+      "id": "ejemplo_8_1",
+      "numero": "Ejemplo 8.1",
+      "tipo": "ejemplo",
+      "titulo": "Solución completa del sistema de 5 barras",
+      "tema": "Flujo de potencia",
+      "enunciado": "Determinar las tensiones de barra del sistema de 5 barras de la figura 8.1, usando las impedancias de línea de la tabla 8.1 y los datos de barras de la tabla 8.2. La barra 1 es oscilante (1.02∠0°), la barra 3 es de tensión controlada (1.04 pu) y las barras 2, 4 y 5 son de carga.",
+      "resultado": "Solución convergida: V2 = 0.9548∠−3.94°, V3 = 1.04∠2.00°, V4 = 0.9235∠−8.01° y V5 = 0.9931∠−2.07°. Pérdidas totales: 5.15 MW y 20.60 Mvar.",
+      "tabla": {
+        "columnas": ["Barra", "|V| (pu)", "Ángulo (°)"],
+        "filas": [
+          ["1", "1.0200", "0.00"],
+          ["2", "0.9548", "−3.94"],
+          ["3", "1.0400", "2.00"],
+          ["4", "0.9235", "−8.01"],
+          ["5", "0.9931", "−2.07"]
+        ]
+      },
+      "caso": "ejercicio_5barras"
+    },
+    {
+      "id": "ejemplo_8_2",
+      "numero": "Ejemplo 8.2",
+      "tipo": "ejemplo",
+      "titulo": "Primera iteración de la barra 3",
+      "tema": "Gauss-Seidel",
+      "enunciado": "Determinar la tensión de la primera iteración de la barra 3 del ejemplo 8.1, usando la tensión V2 calculada en el ejemplo 8.1 y sin aplicar factores de aceleración.",
+      "resultado": "Q3 = 0.444913 pu. Tensión calculada: V3 = 1.054984 + j0.059979 pu (|V| = 1.056688). Al corregir el módulo a 1.04 pu: **V3 = 1.038322 + j0.059032 pu**, es decir, 1.04∠3.254°.",
+      "tabla": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["Q3 calculado", "0.444913 pu"],
+          ["V3 antes de corregir", "1.054984 + j0.059979 pu"],
+          ["|V3| antes de corregir", "1.056688 pu"],
+          ["V3 corregido", "1.038322 + j0.059032 pu"],
+          ["Ángulo de V3", "3.254°"]
+        ]
+      },
+      "caso": "ejercicio_5barras",
+      "nota": "Resultado del libro, reproducido con el programa."
+    },
+    {
+      "id": "problema_8_1",
+      "numero": "Problema 8.1",
+      "tipo": "problema",
+      "titulo": "Primera iteración empezando por la barra 3",
+      "tema": "Gauss-Seidel",
+      "enunciado": "Aplicar los datos del ejemplo 8.1 al cálculo de V3 en su primera iteración, si el programa parte del cálculo en la barra 3 en lugar de la barra 2.",
+      "resultado": "Con el orden 3 → 4 → 5 → 2 y sin aceleración: **V3 = 1.036546 + j0.084688 pu**, es decir, 1.04∠4.671°. Las demás barras quedan: V2 = 0.968824∠−1.932°, V4 = 0.964210∠−5.356° y V5 = 0.993354∠−0.730°.",
+      "tabla": {
+        "columnas": ["Barra", "|V| (pu)", "Ángulo (°)"],
+        "filas": [
+          ["1", "1.020000", "0.000"],
+          ["2", "0.968824", "−1.932"],
+          ["3", "1.040000", "4.671"],
+          ["4", "0.964210", "−5.356"],
+          ["5", "0.993354", "−0.730"]
+        ]
+      },
+      "caso": "ejercicio_5barras",
+      "nota": "Calculado con este programa. La diferencia con el ejemplo 8.1 se debe a que la barra 2 se actualiza al final de la iteración."
+    },
+    {
+      "id": "problema_8_2",
+      "numero": "Problema 8.2",
+      "tipo": "problema",
+      "titulo": "Primera iteración empezando por la barra 4",
+      "tema": "Gauss-Seidel",
+      "enunciado": "Aplicar los datos del ejemplo 8.1 al cálculo de V4 en su primera iteración, si el programa parte del cálculo en la barra 4 en lugar de la barra 2.",
+      "resultado": "Con el orden 4 → 5 → 2 → 3 y sin aceleración: **V4 = 0.960000 − j0.090000 pu**, es decir, 0.964210∠−5.356°.",
+      "tabla": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["V4", "0.960000 − j0.090000 pu"],
+          ["|V4|", "0.964210 pu"],
+          ["Ángulo", "−5.356°"]
+        ]
+      },
+      "caso": "ejercicio_5barras"
+    },
+    {
+      "id": "problema_8_3",
+      "numero": "Problema 8.3",
+      "tipo": "problema",
+      "titulo": "Extensión del cálculo a la barra 4",
+      "tema": "Gauss-Seidel",
+      "enunciado": "Extender el cálculo de los ejemplos 8.1 y 8.2 a la determinación de V4, tomando en la ecuación (8.5) el valor inicial V4 = 1.0∠0°. Recalcular después V4 con el V4 corregido antes de pasar a la barra siguiente. Usar el V2 del ejemplo 8.1 y no aplicar factores de aceleración.",
+      "resultado": "Primera pasada: V4 = 0.945811 − j0.120579 pu (0.953466∠−7.265°). Al recalcular con el V4 corregido: **V4 = 0.931935 − j0.117847 pu**, es decir, 0.939356∠−7.207°.",
+      "tabla": {
+        "columnas": ["Paso", "V4 (pu)", "|V4| (pu)", "Ángulo (°)"],
+        "filas": [
+          ["Primera pasada", "0.945811 − j0.120579", "0.953466", "−7.265"],
+          ["Recalculado", "0.931935 − j0.117847", "0.939356", "−7.207"]
+        ]
+      },
+      "caso": "ejercicio_5barras",
+      "nota": "Calculado con V2 = 0.976351 − j0.050965 y V3 = 1.038322 + j0.059032, tomados de los ejemplos 8.1 y 8.2."
+    },
+    {
+      "id": "problema_8_4",
+      "numero": "Problema 8.4",
+      "tipo": "problema",
+      "titulo": "Desajuste aparente en la barra 2",
+      "tema": "Balance de potencia",
+      "enunciado": "Dibujar un diagrama análogo al de la figura 8.3 para la barra 2 del sistema del ejemplo 8.1, con base en la información de la figura 8.2. ¿Cuál es el desajuste aparente en MW y Mvar en esa barra?",
+      "resultado": "La calculadora del libro registró un desajuste de **0.007 MW y 0.002 Mvar** en la barra 2. Es un error de redondeo de los valores tabulados, no un error del método. Con la solución de este programa el desajuste es prácticamente cero (del orden de 10⁻¹⁴ pu).",
+      "tabla": {
+        "columnas": ["Barra", "Desajuste P (MW)", "Desajuste Q (Mvar)"],
+        "filas": [
+          ["2", "0.007", "0.002"]
+        ]
+      },
+      "caso": "ejercicio_5barras"
+    },
+    {
+      "id": "problema_8_5",
+      "numero": "Problema 8.5",
+      "tipo": "problema",
+      "titulo": "Pérdidas en la línea 3–5",
+      "tema": "Flujos de línea",
+      "enunciado": "Con los valores de la figura 8.2 para el flujo en la línea entre las barras 3 y 5, determinar las pérdidas |I|²R y |I|²X de la línea.",
+      "resultado": "Flujo desde la barra 3: S = 0.405691 + j0.155450 pu. Corriente: |I| = 0.417744 pu. Pérdidas: **|I|²R = 0.008725 pu = 0.8725 MW** y **|I|²X = 0.034902 pu = 3.4902 Mvar**.",
+      "tabla": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["|I|", "0.417744 pu"],
+          ["|I|²R", "0.008725 pu = 0.8725 MW"],
+          ["|I|²X", "0.034902 pu = 3.4902 Mvar"]
+        ]
+      },
+      "caso": "ejercicio_5barras"
+    },
+    {
+      "id": "problema_8_6",
+      "numero": "Problema 8.6",
+      "tipo": "problema",
+      "titulo": "Corriente y pérdidas con bases de 110 kV y 220 kV",
+      "tema": "Sistema por unidad",
+      "enunciado": "Si la tensión base para las líneas del sistema del ejemplo 8.1 es 110 kV, encontrar la corriente de línea en amperios que fluye por la línea 3–5. Determinar las pérdidas |I|²R y compararlas con el problema 8.5. Responder lo mismo si la tensión base es 220 kV, habiendo rediseñado las líneas para conservar la misma impedancia en por unidad.",
+      "resultado": "Con base 110 kV: I_base = 524.864 A, **I = 219.26 A**, pérdidas = **0.8725 MW**. Con base 220 kV: I_base = 262.432 A, **I = 109.63 A**, y como la impedancia en pu se mantiene, las pérdidas siguen siendo **0.8725 MW** (la corriente se reduce a la mitad y la resistencia física se multiplica por cuatro).",
+      "tabla": {
+        "columnas": ["Base", "I_base (A)", "I línea (A)", "Pérdidas (MW)"],
+        "filas": [
+          ["110 kV", "524.864", "219.26", "0.8725"],
+          ["220 kV", "262.432", "109.63", "0.8725"]
+        ]
+      },
+      "caso": "ejercicio_5barras"
+    },
+    {
+      "id": "problema_8_7",
+      "numero": "Problema 8.7",
+      "tipo": "problema",
+      "titulo": "Suma de pérdidas por línea",
+      "tema": "Balance de potencia",
+      "enunciado": "La calculadora registró unas pérdidas totales de línea de 5.2 MW. Comparar ese valor con la suma de las pérdidas de cada línea individual, que pueden obtenerse de la figura 8.2.",
+      "resultado": "La suma de las pérdidas de las seis líneas es **5.150 MW**, compatible con los 5.2 MW registrados por la calculadora (diferencia por redondeo). Las pérdidas reactivas totales son **20.599 Mvar**.",
+      "tabla": {
+        "columnas": ["Línea", "Pérdida P (MW)", "Pérdida Q (Mvar)"],
+        "filas": [
+          ["1–2", "0.521", "2.086"],
+          ["1–4", "1.086", "4.344"],
+          ["1–5", "0.241", "0.964"],
+          ["2–3", "2.110", "8.441"],
+          ["2–4", "0.319", "1.275"],
+          ["3–5", "0.873", "3.490"],
+          ["Total", "5.150", "20.599"]
+        ]
+      },
+      "caso": "ejercicio_5barras"
+    },
+    {
+      "id": "problema_8_8",
+      "numero": "Problema 8.8",
+      "tipo": "problema",
+      "titulo": "Potencia que entra a la barra 4 desde la barra 1",
+      "tema": "Flujos de línea",
+      "enunciado": "Calcular el valor registrado en la figura 8.2 para la potencia que entra a la barra 4 desde la barra 1. Usar la ecuación (5.62) y notar que A = 1.0∠0°, ya que la capacidad paralelo de la línea puede despreciarse.",
+      "resultado": "Potencia desde la barra 1 hacia la barra 4: **P = 24.805 MW** y **Q = 11.743 Mvar**. El libro reporta 24.81 MW, lo que confirma el cálculo.",
+      "tabla": {
+        "columnas": ["Tramo", "P (MW)", "Q (Mvar)"],
+        "filas": [
+          ["1 → 4", "24.805", "11.743"]
+        ]
+      },
+      "caso": "ejercicio_5barras"
+    }
+  ]
+}

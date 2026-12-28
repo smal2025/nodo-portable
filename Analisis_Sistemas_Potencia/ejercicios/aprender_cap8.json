@@ -1,0 +1,554 @@
+{
+  "titulo": "Aprende a usar el simulador con el libro",
+  "fuente": "Grainger & Stevenson, Análisis de Sistemas de Potencia — capítulos 7, 8 y 9",
+  "caso_base": "ejercicio_5barras",
+  "flujo_trabajo": [
+    {
+      "numero": 1,
+      "icono": "📂",
+      "titulo": "Elige el caso",
+      "donde": "Barra lateral → Caso de estudio",
+      "accion": "Abre el ejercicio del libro en la lista. Cada caso tiene su ficha con enunciado, fuente y resultado esperado."
+    },
+    {
+      "numero": 2,
+      "icono": "📝",
+      "titulo": "Revisa los datos",
+      "donde": "Sección «Datos de entrada (editables)»",
+      "accion": "Comprueba barras (tipo, |V|, P, Q) y líneas (R, X, B). Si cambias un dato, la ruta marca «Datos» como paso activo."
+    },
+    {
+      "numero": 3,
+      "icono": "⚙️",
+      "titulo": "Elige el método",
+      "donde": "Barra lateral → Método de solución",
+      "accion": "Newton-Raphson para comprobar el resultado; Gauss-Seidel para seguir el cálculo iteración a iteración, como en el libro."
+    },
+    {
+      "numero": 4,
+      "icono": "▶️",
+      "titulo": "Resuelve",
+      "donde": "Encabezado → banner de estado",
+      "accion": "El flujo se calcula al instante. El banner dice si convergió y cuántas iteraciones usó."
+    },
+    {
+      "numero": 5,
+      "icono": "📊",
+      "titulo": "Compara con el libro",
+      "donde": "Resultados → 📊 Barras",
+      "accion": "Las columnas «libro» muestran Δ|V| y Δángulo contra la solución publicada. Si la diferencia es pequeña, el resultado coincide."
+    },
+    {
+      "numero": 6,
+      "icono": "💾",
+      "titulo": "Guarda y comparte",
+      "donde": "💾 Guardar resultado · 🛠️ Administración → 📄 Informes",
+      "accion": "Guarda el cálculo en el registro y genera el informe en HTML (PDF), Word o Excel."
+    }
+  ],
+  "lecciones": [
+    {
+      "id": "leccion_1",
+      "numero": "Lección 1",
+      "problema_id": "ejemplo_8_1",
+      "titulo": "Solución completa del sistema de 5 barras",
+      "tema": "Flujo de potencia · Newton-Raphson",
+      "objetivo": "Recorrer el flujo de trabajo completo: elegir el caso, revisar los datos, resolver con Newton-Raphson y comparar cada tensión con la solución del libro.",
+      "caso": "ejercicio_5barras",
+      "capturas": [
+        {"titulo": "Ficha del ejercicio", "archivo": "ejercicios/capturas/ficha_ejemplo_8_1.png", "pie": "Ficha del ejercicio con el enunciado y el diagrama unifilar de datos."}
+      ],
+      "flujo": [
+        {"donde": "Barra lateral → Caso de estudio", "accion": "Elige «Ejercicio 5 barras (Grainger & Stevenson, tablas 8.2 y 8.3)»."},
+        {"donde": "Barra lateral → Método de solución", "accion": "Deja Newton-Raphson y tolerancia 1e-8."},
+        {"donde": "Datos de entrada (editables)", "accion": "Abre el desplegable y revisa la barra 1 (slack, 1.02 pu), la barra 3 (PV, 1.04 pu) y las barras 2, 4 y 5 (carga, PQ)."},
+        {"donde": "Encabezado → banner de estado", "accion": "Comprueba que diga «Convergió» y anota las iteraciones."},
+        {"donde": "Resultados → 📊 Barras", "accion": "Lee la columna |V| (pu) y compárala con |V| libro (pu)."},
+        {"donde": "Resultados → 🔌 Flujos", "accion": "Revisa las pérdidas totales: 5.15 MW y 20.60 Mvar."}
+      ],
+      "pista": "La barra 1 es oscilante: su tensión no cambia. La barra 3 es PV: mantiene su módulo en 1.04 pu y ajusta su reactiva.",
+      "explicacion": "Newton-Raphson resuelve las ecuaciones de potencia en pocas iteraciones. Con estos datos el libro obtiene V2 = 0.9548∠−3.94°. Las pérdidas salen de sumar |I|²R e |I|²X de cada línea.",
+      "pasos_libro": [
+        {"titulo": "Pasa cada línea a admitancia", "detalle": "Cada línea se convierte en una admitancia serie con y = 1/(R + jX), usando las impedancias de la tabla 8.1 en base de 100 MVA.", "formula": "y = 1 / (R + jX)  [pu]"},
+        {"titulo": "Clasifica las barras", "detalle": "La barra 1 es oscilante (1.02∠0°). La barra 3 es de tensión controlada (|V| = 1.04 pu, Pg = 1.0 pu). Las barras 2, 4 y 5 son de carga.", "formula": "B2: P = 0.60, Q = 0.30 pu\nB4: P = 0.40, Q = 0.10 pu\nB5: P = 0.60, Q = 0.20 pu"},
+        {"titulo": "Escribe las ecuaciones P y Q de cada barra", "detalle": "Con la Ybus se calcula P y Q inyectadas en cada barra. El desajuste entre lo especificado y lo calculado se anula con Newton-Raphson.", "formula": "S_i = V_i · conj( Σ_k Y_ik · V_k )"},
+        {"titulo": "Resuelve con Newton-Raphson", "detalle": "El método converge a la solución en 5 iteraciones con tolerancia 1e-10: por eso solo hay que comprobar el resultado final.", "formula": "|V2| = 0.9548 pu   V2 = 0.9548∠−3.94°\n|V3| = 1.0400 pu   V3 = 1.04∠2.00°\n|V4| = 0.9235 pu   V4 = 0.9235∠−8.01°\n|V5| = 0.9931 pu   V5 = 0.9931∠−2.07°"},
+        {"titulo": "Comprueba las pérdidas", "detalle": "Las pérdidas de la red se obtienen con la suma de |I|²R e |I|²X de las seis líneas: 5.15 MW y 20.60 Mvar."}
+      ],
+      "reto": {
+        "tipo": "flujo",
+        "boton": "▶️ Resolver flujo",
+        "barra": 2,
+        "magnitud": "modulo",
+        "pregunta": "Con Newton-Raphson, ¿cuánto vale |V2| en pu?",
+        "unidad": "pu",
+        "respuesta": 0.9548,
+        "tolerancia": 0.002,
+        "formato": "%.4f"
+      },
+      "verificacion": {
+        "objetivo": "|V2| (pu)",
+        "metodos": ["Newton-Raphson", "Gauss-Seidel", "Desacoplado rápido", "Flujo DC"],
+        "notas": {
+          "Flujo DC": "El flujo DC no calcula el módulo de la tensión: supone |V| = 1.0 pu en todas las barras. Solo da ángulos aproximados y por eso no sirve para comprobar |V2|."
+        },
+        "explicacion": "Newton-Raphson, Gauss-Seidel y desacoplado rápido resuelven las mismas ecuaciones (P y Q) y coinciden con el libro: |V2| = 0.9548 pu. El flujo DC es una linealización: desprecia R, Q y pérdidas, por eso su valor difiere."
+      }
+    },
+    {
+      "id": "leccion_2",
+      "numero": "Lección 2",
+      "problema_id": "ejemplo_8_2",
+      "titulo": "Primera iteración de la barra 3",
+      "tema": "Gauss-Seidel · una pasada",
+      "objetivo": "Ver cómo una pasada de Gauss-Seidel actualiza una barra PV. Aprender a fijar los valores de partida y el orden de las barras.",
+      "caso": "ejercicio_5barras",
+      "capturas": [
+        {"titulo": "Ficha del ejercicio", "archivo": "ejercicios/capturas/ficha_ejemplo_8_2.png", "pie": "Ficha del ejercicio con el enunciado y el diagrama unifilar de datos."}
+      ],
+      "flujo": [
+        {"donde": "Barra lateral → Método de solución", "accion": "Elige Gauss-Seidel."},
+        {"donde": "Practica aquí → Orden de actualización", "accion": "Elige el orden que empieza por la barra 3 (3 → 4 → 5 → 2)."},
+        {"donde": "Practica aquí → Datos de partida", "accion": "Usa V2 = 0.976351 − j0.050965 pu, la tensión que el libro da en la figura 8.2."},
+        {"donde": "Practica aquí → tabla de resultados", "accion": "Lee la tensión de la barra 3: el programa calcula Q3 y luego corrige el módulo a 1.04 pu."},
+        {"donde": "Tu respuesta", "accion": "Escribe el ángulo de V3 y compáralo con 3.254°."}
+      ],
+      "pista": "En una barra PV el programa calcula primero la reactiva Q con la tensión actual. Después corrige el módulo a 1.04 pu y conserva el ángulo.",
+      "explicacion": "Con V2 = 0.976351 − j0.050965 pu, la pasada da V3 = 1.038323 + j0.059029 pu, es decir, 1.04∠3.254°. El módulo se fija en 1.04 pu porque la barra 3 es de tensión controlada.",
+      "pasos_libro": [
+        {"titulo": "Fija los valores de partida", "detalle": "La barra 1 (oscilante) y la barra 3 (PV) usan su tensión especificada. La barra 2 parte de la tensión V2 que el libro da en la figura 8.2; las barras 4 y 5 parten de 1.0∠0°.", "formula": "V2(0) = 0.976351 − j0.050965 pu\nV1 = 1.02∠0°   V3 = 1.04 pu   V4 = V5 = 1.0∠0°"},
+        {"titulo": "Empieza por la barra 3", "detalle": "El orden de cálculo es 3 → 4 → 5 → 2. La barra 3 es la primera, así que la barra 2 todavía conserva su valor de partida.", "formula": "Orden: 3 → 4 → 5 → 2"},
+        {"titulo": "Calcula la reactiva de la barra PV", "detalle": "La barra 3 no tiene Q especificada: se calcula con la tensión actual y la fila 3 de la Ybus. El libro obtiene Q3 = 0.444913 pu.", "formula": "I3 = Y31·V1 + Y32·V2 + Y33·V3 + Y34·V4 + Y35·V5\nQ3 = Im( V3 · conj(I3) ) = 0.444913 pu"},
+        {"titulo": "Aplica la ecuación de Gauss-Seidel", "detalle": "Con Q3 se forma S3 = P3 + jQ3 y se calcula la nueva tensión de la barra 3.", "formula": "V3 = (1/Y33) · [ conj(S3)/conj(V3) − Σ Y3k·Vk ]\nV3 = 1.054984 + j0.059979 pu"},
+        {"titulo": "Corrige el módulo de la barra PV", "detalle": "Como la barra 3 es de tensión controlada, se conserva el ángulo y se fija |V3| = 1.04 pu.", "formula": "V3 = 1.04 · V3 / |V3| = 1.038322 + j0.059032 pu\nV3 = 1.04∠3.254°"}
+      ],
+      "reto": {
+        "tipo": "gauss_seidel",
+        "boton": "▶️ Ejecutar una pasada",
+        "inicial": {"2": [0.976351, -0.050965]},
+        "pasadas": 1,
+        "opciones": [
+          {"etiqueta": "3 → 4 → 5 → 2", "orden": [3, 4, 5, 2]},
+          {"etiqueta": "2 → 3 → 4 → 5", "orden": [2, 3, 4, 5]},
+          {"etiqueta": "4 → 5 → 2 → 3", "orden": [4, 5, 2, 3]}
+        ],
+        "barra": 3,
+        "magnitud": "angulo",
+        "pregunta": "¿Cuál es el ángulo de V3 después de la pasada, en grados?",
+        "unidad": "°",
+        "respuesta": 3.254,
+        "tolerancia": 0.05,
+        "formato": "%.3f"
+      },
+      "verificacion": {
+        "objetivo": "Ángulo de V3 (°)",
+        "metodos": ["Newton-Raphson", "Gauss-Seidel", "Desacoplado rápido", "Flujo DC"],
+        "notas": {
+          "Newton-Raphson": "Newton-Raphson resuelve el flujo completo y da la solución final: V3 = 1.04∠2.00° (ejemplo 8.1). El reto pide el valor de una sola pasada de Gauss-Seidel (3.254°). La diferencia no es un error: es una iteración intermedia.",
+          "Gauss-Seidel": "Gauss-Seidel repetido hasta converger también llega a V3 = 1.04∠2.00°. El valor 3.254° corresponde solo a la primera pasada, antes de seguir iterando.",
+          "Desacoplado rápido": "Resuelve el estado final del flujo, V3 = 1.04∠2.00°. La primera pasada de Gauss-Seidel todavía está lejos de ese valor.",
+          "Flujo DC": "El flujo DC supone |V| = 1.0 pu y desprecia R y Q; además da el estado final, no una pasada de Gauss-Seidel. Su ángulo sirve solo como referencia aproximada."
+        },
+        "explicacion": "El valor del libro (1.04∠3.254°) es el resultado de una pasada de Gauss-Seidel, no la solución final. Los métodos completos convergen a V3 = 1.04∠2.00°. Al repetir pasadas, el ángulo baja de 3.254° hacia 2.00°: la primera iteración es un paso intermedio del cálculo."
+      }
+    },
+    {
+      "id": "leccion_3",
+      "numero": "Lección 3",
+      "problema_id": "problema_8_1",
+      "titulo": "Primera iteración empezando por la barra 3",
+      "tema": "Gauss-Seidel · orden de barras",
+      "objetivo": "Comprobar cómo cambia la primera iteración cuando el programa empieza por otra barra.",
+      "caso": "ejercicio_5barras",
+      "capturas": [
+        {"titulo": "Ficha del ejercicio", "archivo": "ejercicios/capturas/ficha_problema_8_1.png", "pie": "Ficha del ejercicio con el enunciado y el diagrama unifilar de datos."}
+      ],
+      "flujo": [
+        {"donde": "Barra lateral → Método de solución", "accion": "Elige Gauss-Seidel."},
+        {"donde": "Practica aquí → Orden de actualización", "accion": "Elige 3 → 4 → 5 → 2."},
+        {"donde": "Practica aquí → Datos de partida", "accion": "Todas las barras parten de 1.0∠0°, salvo la barra 1 (1.02∠0°) y la barra 3 (1.04 pu)."},
+        {"donde": "Practica aquí → tabla de resultados", "accion": "Observa que la barra 2 se actualiza al final: por eso V3 es distinto del ejemplo 8.2."},
+        {"donde": "Tu respuesta", "accion": "Escribe el ángulo de V3 y compáralo con el ejemplo 8.2 (3.254°) y con el libro (4.671°)."}
+      ],
+      "pista": "El orden importa: las barras ya actualizadas se usan en las siguientes. La barra 2 todavía vale 1.0∠0° cuando se calcula la barra 3.",
+      "explicacion": "Al empezar por la barra 3, la barra 2 aún no se ha actualizado. Resultado: V3 = 1.036546 + j0.084688 pu, es decir, 1.04∠4.671°.",
+      "pasos_libro": [
+        {"titulo": "Cambia el punto de partida", "detalle": "A diferencia del ejemplo 8.2, ahora ninguna barra de carga usa valores previos: todas parten de 1.0∠0°. La barra 1 vale 1.02∠0° y la barra 3, 1.04 pu.", "formula": "V1 = 1.02∠0°   V2 = V3 = V4 = V5 = 1.0∠0°\nBarra 3 (PV): |V3| = 1.04 pu"},
+        {"titulo": "Mantén el orden 3 → 4 → 5 → 2", "detalle": "La barra 3 se calcula primero. En ese momento la barra 2 todavía vale 1.0∠0°: ese es el único cambio respecto del ejemplo 8.2.", "formula": "V2(0) = 1.0∠0°   (la barra 2 se actualiza al final)"},
+        {"titulo": "Calcula Q3 y la nueva tensión", "detalle": "Se repite la ecuación de la barra PV con la tensión actual (V3 = 1.0 pu) y la barra 2 en 1.0∠0°.", "formula": "V3 = 1.036546 + j0.084688 pu"},
+        {"titulo": "Corrige el módulo", "detalle": "La barra 3 conserva el ángulo y fija su módulo en 1.04 pu.", "formula": "V3 = 1.04∠4.671°"},
+        {"titulo": "Compara con el ejemplo 8.2", "detalle": "El ángulo es 4.671° (mayor que 3.254°) porque la barra 2 aún no se había actualizado. Las demás barras de la pasada quedan: V2 = 0.968824∠−1.932°, V4 = 0.964210∠−5.356° y V5 = 0.993354∠−0.730°."}
+      ],
+      "reto": {
+        "tipo": "gauss_seidel",
+        "boton": "▶️ Ejecutar una pasada",
+        "inicial": {},
+        "pasadas": 1,
+        "opciones": [
+          {"etiqueta": "3 → 4 → 5 → 2", "orden": [3, 4, 5, 2]},
+          {"etiqueta": "2 → 3 → 4 → 5", "orden": [2, 3, 4, 5]},
+          {"etiqueta": "4 → 5 → 2 → 3", "orden": [4, 5, 2, 3]}
+        ],
+        "barra": 3,
+        "magnitud": "angulo",
+        "pregunta": "¿Cuál es el ángulo de V3 después de la pasada, en grados?",
+        "unidad": "°",
+        "respuesta": 4.671,
+        "tolerancia": 0.05,
+        "formato": "%.3f"
+      },
+      "verificacion": {
+        "objetivo": "Ángulo de V3 (°)",
+        "metodos": ["Newton-Raphson", "Gauss-Seidel", "Desacoplado rápido", "Flujo DC"],
+        "notas": {
+          "Newton-Raphson": "Newton-Raphson da la solución final, V3 = 1.04∠2.00°. El reto pide la primera pasada con el orden 3 → 4 → 5 → 2 (4.671°). La diferencia es el efecto de una sola iteración y del orden elegido.",
+          "Gauss-Seidel": "Gauss-Seidel completo converge al mismo V3 = 1.04∠2.00°. Si se repiten pasadas con este orden, el ángulo baja desde 4.671° hasta acercarse a 2.00°.",
+          "Desacoplado rápido": "Resuelve el estado final (V3 = 1.04∠2.00°). No es comparable con una sola pasada: el reto pide el valor intermedio.",
+          "Flujo DC": "Da solo un ángulo aproximado del estado final, con |V| = 1.0 pu y sin reactivos. No representa la primera pasada de Gauss-Seidel."
+        },
+        "explicacion": "El valor del libro (4.671°) depende del orden de actualización. Al cambiar el orden cambia la primera pasada, pero todos los métodos completos llegan a la misma solución final (V3 = 1.04∠2.00°)."
+      }
+    },
+    {
+      "id": "leccion_4",
+      "numero": "Lección 4",
+      "problema_id": "problema_8_2",
+      "titulo": "Primera iteración empezando por la barra 4",
+      "tema": "Gauss-Seidel · barra PQ",
+      "objetivo": "Aplicar la ecuación de Gauss-Seidel a una barra de carga y leer su tensión compleja.",
+      "caso": "ejercicio_5barras",
+      "capturas": [
+        {"titulo": "Ficha del ejercicio", "archivo": "ejercicios/capturas/ficha_problema_8_2.png", "pie": "Ficha del ejercicio con el enunciado y el diagrama unifilar de datos."}
+      ],
+      "flujo": [
+        {"donde": "Barra lateral → Método de solución", "accion": "Elige Gauss-Seidel."},
+        {"donde": "Practica aquí → Orden de actualización", "accion": "Elige 4 → 5 → 2 → 3."},
+        {"donde": "Practica aquí → Datos de partida", "accion": "Todas las barras parten de 1.0∠0°, salvo la barra 1 (1.02∠0°) y la barra 3 (1.04 pu)."},
+        {"donde": "Practica aquí → tabla de resultados", "accion": "Lee V4: es la primera barra que se calcula."},
+        {"donde": "Tu respuesta", "accion": "Escribe la parte real de V4: debe ser 0.960000 pu."}
+      ],
+      "pista": "La barra 4 es de carga (PQ): usa Pd y Qd de la tabla 8.2 y parte de V4 = 1.0∠0°.",
+      "explicacion": "V4 = 0.960000 − j0.090000 pu, es decir, 0.964210∠−5.356°. Es la primera barra de la pasada y aún no usa ninguna tensión actualizada.",
+      "pasos_libro": [
+        {"titulo": "Toma los datos de partida", "detalle": "Todas las barras de carga parten de 1.0∠0°; la barra 1 vale 1.02∠0° y la barra 3, 1.04 pu. El cálculo empieza por la barra 4.", "formula": "V4(0) = 1.0∠0°   Orden: 4 → 5 → 2 → 3"},
+        {"titulo": "Escribe la ecuación de la barra 4", "detalle": "La barra 4 es de carga: S4 = −(0.40 + j0.10) pu, tomado de la tabla 8.2. Su ecuación usa la fila 4 de la Ybus.", "formula": "V4 = (1/Y44) · [ conj(S4)/conj(V4) − (Y41·V1 + Y42·V2 + Y43·V3 + Y45·V5) ]"},
+        {"titulo": "Sustituye los valores", "detalle": "Con V4 = 1.0∠0° y las demás tensiones de partida (ninguna se ha actualizado todavía) se obtiene la tensión compleja.", "formula": "V4 = 0.960000 − j0.090000 pu"},
+        {"titulo": "Lee el resultado", "detalle": "La parte real es 0.960000 pu. El módulo es 0.964210 pu y el ángulo −5.356°."}
+      ],
+      "reto": {
+        "tipo": "gauss_seidel",
+        "boton": "▶️ Ejecutar una pasada",
+        "inicial": {},
+        "pasadas": 1,
+        "opciones": [
+          {"etiqueta": "4 → 5 → 2 → 3", "orden": [4, 5, 2, 3]},
+          {"etiqueta": "2 → 3 → 4 → 5", "orden": [2, 3, 4, 5]},
+          {"etiqueta": "3 → 4 → 5 → 2", "orden": [3, 4, 5, 2]}
+        ],
+        "barra": 4,
+        "magnitud": "parte_real",
+        "pregunta": "¿Cuál es la parte real de V4 después de la pasada, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.96,
+        "tolerancia": 0.002,
+        "formato": "%.4f"
+      },
+      "verificacion": {
+        "objetivo": "Parte real de V4 (pu)",
+        "metodos": ["Newton-Raphson", "Gauss-Seidel", "Desacoplado rápido", "Flujo DC"],
+        "notas": {
+          "Newton-Raphson": "La solución final del ejemplo 8.1 es V4 = 0.9235∠−8.01° (parte real ≈ 0.9145 pu). El valor 0.96 corresponde solo a la primera pasada de Gauss-Seidel.",
+          "Gauss-Seidel": "Gauss-Seidel repetido hasta converger llega a V4 = 0.9235∠−8.01°. Con más pasadas, la parte real baja desde 0.9600 pu hacia 0.9145 pu.",
+          "Desacoplado rápido": "Da el estado final (V4 = 0.9235∠−8.01°), no la primera pasada. La diferencia es normal: el reto pide un paso intermedio.",
+          "Flujo DC": "El flujo DC no calcula el módulo ni la parte real de V4: supone |V| = 1.0 pu y solo resuelve ángulos."
+        },
+        "explicacion": "La barra 4 es de carga: su primera pasada da V4 = 0.9600 − j0.0900 pu porque parte de 1.0∠0° y aún no usa ninguna tensión actualizada. Los métodos completos dan la solución final V4 = 0.9235∠−8.01°."
+      }
+    },
+    {
+      "id": "leccion_5",
+      "numero": "Lección 5",
+      "problema_id": "problema_8_3",
+      "titulo": "Extensión del cálculo a la barra 4",
+      "tema": "Gauss-Seidel · recalcular",
+      "objetivo": "Repetir la ecuación con el valor recién calculado y ver cómo cambia la tensión.",
+      "caso": "ejercicio_5barras",
+      "capturas": [
+        {"titulo": "Ficha del ejercicio", "archivo": "ejercicios/capturas/ficha_problema_8_3.png", "pie": "Ficha del ejercicio con el enunciado y el diagrama unifilar de datos."}
+      ],
+      "flujo": [
+        {"donde": "Practica aquí → Orden de actualización", "accion": "Elige «4 (solo la barra 4)»."},
+        {"donde": "Practica aquí → Datos de partida", "accion": "Usa V2 = 0.976351 − j0.050965 pu y V3 = 1.038322 + j0.059032 pu (ejemplos 8.1 y 8.2)."},
+        {"donde": "Practica aquí → botón «Ejecutar las dos pasadas»", "accion": "El programa calcula V4 y la recalcula con su propio valor. Anota la primera V4: 0.945811 − j0.120579 pu."},
+        {"donde": "Practica aquí → tabla de resultados", "accion": "Lee la segunda tensión de la barra 4 y su módulo."},
+        {"donde": "Tu respuesta", "accion": "Escribe |V4| después de recalcular y compáralo con 0.939356 pu."}
+      ],
+      "pista": "Repetir la ecuación con el valor recién calculado es el desplazamiento de Gauss-Seidel. Es el mismo cálculo, hecho dos veces seguidas.",
+      "explicacion": "Primera pasada: V4 = 0.945811 − j0.120579 pu (0.953466∠−7.265°). Al recalcular: V4 = 0.931935 − j0.117847 pu (0.939356∠−7.207°).",
+      "pasos_libro": [
+        {"titulo": "Toma los valores de los ejemplos anteriores", "detalle": "V2 = 0.976351 − j0.050965 pu (ejemplo 8.1) y V3 = 1.038322 + j0.059032 pu (ejemplo 8.2). La barra 4 parte de 1.0∠0°.", "formula": "V2 = 0.976351 − j0.050965 pu\nV3 = 1.038322 + j0.059032 pu   V4(0) = 1.0∠0°"},
+        {"titulo": "Primera evaluación de V4", "detalle": "Se aplica la ecuación de la barra 4 (PQ) con V4 = 1.0∠0° y los valores V2 y V3 indicados.", "formula": "V4 = 0.945811 − j0.120579 pu\n|V4| = 0.953466 pu   ángulo = −7.265°"},
+        {"titulo": "Recalcula con su propio valor", "detalle": "Es el desplazamiento de Gauss-Seidel: se repite la misma ecuación usando el V4 recién calculado. El libro pide explícitamente este paso antes de pasar a la barra siguiente.", "formula": "V4 = 0.931935 − j0.117847 pu\n|V4| = 0.939356 pu   ángulo = −7.207°"},
+        {"titulo": "Lee el resultado", "detalle": "Después de recalcular, la magnitud de la tensión de la barra 4 es |V4| = 0.9394 pu."}
+      ],
+      "reto": {
+        "tipo": "gauss_seidel",
+        "boton": "▶️ Ejecutar las dos pasadas (recalcular)",
+        "inicial": {"2": [0.976351, -0.050965], "3": [1.038322, 0.059032]},
+        "pasadas": 2,
+        "opciones": [
+          {"etiqueta": "4 (solo la barra 4)", "orden": [4]},
+          {"etiqueta": "4 → 5 → 2 → 3", "orden": [4, 5, 2, 3]},
+          {"etiqueta": "2 → 3 → 4 → 5", "orden": [2, 3, 4, 5]}
+        ],
+        "barra": 4,
+        "magnitud": "modulo",
+        "pregunta": "¿Cuánto vale |V4| después de recalcularla, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.9394,
+        "tolerancia": 0.002,
+        "formato": "%.4f"
+      },
+      "verificacion": {
+        "objetivo": "|V4| (pu)",
+        "metodos": ["Newton-Raphson", "Gauss-Seidel", "Desacoplado rápido", "Flujo DC"],
+        "notas": {
+          "Newton-Raphson": "La solución final es V4 = 0.9235 pu (ejemplo 8.1). Dos pasadas de Gauss-Seidel ya acercan el valor a 0.9394 pu; con más pasadas tiende a 0.9235 pu.",
+          "Gauss-Seidel": "Gauss-Seidel completo converge a V4 = 0.9235 pu. El reto pide el valor después de recalcular una vez (0.9394 pu): es un paso intermedio del cálculo.",
+          "Desacoplado rápido": "Da la solución final (0.9235 pu), no dos pasadas de Gauss-Seidel. La diferencia se debe a que el cálculo todavía no converge.",
+          "Flujo DC": "El flujo DC supone |V| = 1.0 pu en las barras de carga; no calcula el módulo de V4."
+        },
+        "explicacion": "Dos pasadas de Gauss-Seidel acercan |V4| de 1.0 pu a 0.9394 pu, camino del resultado final 0.9235 pu. La diferencia con los métodos completos es normal: el libro pide el valor tras recalcular una vez."
+      }
+    },
+    {
+      "id": "leccion_6",
+      "numero": "Lección 6",
+      "problema_id": "ejemplo_7_1",
+      "numero_libro": "Ejemplo 7.1",
+      "titulo": "Matriz de admitancias de un sistema de 4 barras",
+      "tema": "Ybus · ecuaciones nodales",
+      "objetivo": "Armar la matriz de admitancias nodales rama por rama, como en el libro, y escribir las ecuaciones de nodo del sistema.",
+      "caso": "ejemplo_7_1",
+      "enunciado": "El diagrama de la figura 7.3 muestra un sistema de 4 barras. Un generador con fem 1.25∠0° pu se conecta a través de un transformador a la barra 3; un motor con fem 0.85∠−45° en su interior se conecta de forma similar a la barra 4. Con las reactancias en por unidad de la figura 7.4, desarrolle la matriz de admitancias de nodo para cada rama de la red y escriba las ecuaciones de admitancias de nodo del sistema.",
+      "resultado_libro": "Ybus (orden 1-2-3-4): Y11 = −j14.5; Y22 = −j17.0; Y33 = −j8.8; Y44 = −j8.3; Y12 = Y21 = j8.0; Y13 = Y31 = j4.0; Y14 = Y41 = j2.5; Y23 = Y32 = j4.0; Y24 = Y42 = j5.0; Y34 = Y43 = 0. Ecuaciones nodales: Ybus·[V1 V2 V3 V4]ᵀ = [0, 0, 1.00∠−90°, 0.68∠−135°]ᵀ pu. Al resolver el sistema lineal: V1 = 0.92846 − j0.29780, V2 = 0.92510 − j0.30091, V3 = 0.95616 − j0.27214, V4 = 0.89488 − j0.32890 pu (|V4| = 0.95341 pu).",
+      "tabla_libro": {
+        "columnas": ["Elemento", "Valor (pu)"],
+        "filas": [
+          ["Y11", "−j14.5"],
+          ["Y22", "−j17.0"],
+          ["Y33", "−j8.8"],
+          ["Y44", "−j8.3"],
+          ["Y12 = Y21", "+j8.0"],
+          ["Y13 = Y31", "+j4.0"],
+          ["Y14 = Y41", "+j2.5"],
+          ["Y23 = Y32", "+j4.0"],
+          ["Y24 = Y42", "+j5.0"],
+          ["Y34 = Y43", "0"],
+          ["I3", "1.00∠−90°"],
+          ["I4", "0.68∠−135°"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Enunciado", "archivo": "ejercicios/capturas/ejemplo_7_1_enunciado.png", "pie": "Enunciado del ejemplo 7.1 y figura 7.3 (diagrama unifilar)."},
+        {"titulo": "Figura 7.4", "archivo": "ejercicios/capturas/ejemplo_7_1_figura_7_4.png", "pie": "Figura 7.4: reactancias en por unidad de cada rama."},
+        {"titulo": "Figura 7.5", "archivo": "ejercicios/capturas/ejemplo_7_1_figura_7_5.png", "pie": "Figura 7.5: admitancias en pu con fuentes de corriente en lugar de las fem."},
+        {"titulo": "Solución", "archivo": "ejercicios/capturas/ejemplo_7_1_solucion.png", "pie": "Solución del libro: matrices de rama, Ybus y ecuaciones nodales."}
+      ],
+      "flujo": [
+        {"donde": "Barra lateral → Caso de estudio", "accion": "Elige «Ejemplo 7.1 (Stevenson, cap. 7) — Ybus de 4 barras»."},
+        {"donde": "Datos de entrada (editables)", "accion": "Revisa las líneas: 1–2 (j0.125), 1–3 (j0.25), 1–4 (j0.40), 2–3 (j0.25) y 2–4 (j0.20). Las barras 3 y 4 llevan un shunt −j0.8 (columna Bs = −0.8) que representa generador+motor con sus transformadores. En el simulador la barra 3 está marcada como slack (generador, FEM 1.25∠0°) y la barra 4 como motor (FEM 0.85∠−45°); así el unifilar dibuja G en la barra 3 y M en la barra 4, como en la figura 7.3. Las barras 1 y 2 son PQ."},
+        {"donde": "Método de solución → Fuentes de corriente (Y·V = I)", "accion": "Con un método de flujo de potencia el motor se trata como barra PQ y las tensiones salen distintas (|V4| = 0.8274 pu). Para obtener los voltajes del libro elige «Fuentes de corriente (Y·V = I)»: usa la FEM y el shunt −j0.8 de las barras 3 y 4, y resuelve Ybus·V = I con I3 = 1.00∠−90° e I4 = 0.68∠−135° pu."},
+        {"donde": "Resultados → 🧮 Ybus", "accion": "Mira la parte imaginaria: es la matriz que pide el libro. Compara cada elemento con la tabla del ejemplo."},
+        {"donde": "Resultados → 📊 Barras", "accion": "Con el método de fuentes de corriente, las tensiones coinciden con las del libro: V1 = 0.97505∠−17.783°, V2 = 0.97281∠−18.018°, V3 = 0.99414∠−15.887° y V4 = 0.95341∠−20.180°."},
+        {"donde": "Practica aquí → botón «Armar la Ybus»", "accion": "El programa arma la matriz con las ramas y los shunts del caso y la muestra completa."},
+        {"donde": "Tu respuesta", "accion": "Escribe la parte imaginaria de Y22 y compárala con −17.0 pu."}
+      ],
+      "pista": "La diagonal Ykk es la suma de las admitancias de las ramas que llegan a la barra k. Los términos fuera de la diagonal son el negativo de la admitancia entre esas dos barras.",
+      "explicacion": "La diagonal Y22 suma las tres ramas de la barra 2: −j4.0 (hacia 3), −j8.0 (hacia 1) y −j5.0 (hacia 4) = −j17.0 pu. En este ejemplo todas las ramas son reactancias puras: la parte real de la Ybus es cero.",
+      "pasos_libro": [
+        {"titulo": "Convierte cada reactancia en admitancia", "detalle": "Cada rama de la figura 7.4 es una reactancia jX. Su admitancia es 1/(jX) = −j/X. Las ramas a, b, c, d y f son las líneas de la red.", "formula": "y_a = 1/(j0.25) = −j4.0   (1–3)\ny_b = 1/(j0.25) = −j4.0   (2–3)\ny_c = 1/(j0.20) = −j5.0   (2–4)\ny_d = 1/(j0.125) = −j8.0  (1–2)\ny_f = 1/(j0.40) = −j2.5   (1–4)"},
+        {"titulo": "Une generador y transformador en la barra 3", "detalle": "La reactancia del generador (j1.15) y la del transformador (j0.1) están en serie: j1.15 + j0.1 = j1.25. Su admitancia es −j0.8. La fem 1.25∠0° se convierte en una fuente de corriente 1.25∠0° / j1.25.", "formula": "y_e = 1/(j1.25) = −j0.8\nI3 = (1.25∠0°) / (j1.25) = 1.00∠−90° pu"},
+        {"titulo": "Une motor y transformador en la barra 4", "detalle": "Igual que en la barra 3: j1.15 + j0.1 = j1.25 y admitancia −j0.8. La fem del motor 0.85∠−45° da la fuente de corriente.", "formula": "y_g = 1/(j1.25) = −j0.8\nI4 = (0.85∠−45°) / (j1.25) = 0.68∠−135° pu"},
+        {"titulo": "Suma las ramas en cada barra", "detalle": "La diagonal Ykk es la suma de las admitancias conectadas a la barra k. Incluye las ramas que van al nodo de referencia 0 (generador y motor).", "formula": "Y11 = y_a + y_d + y_f = −j4.0 − j8.0 − j2.5 = −j14.5\nY22 = y_b + y_d + y_c = −j4.0 − j8.0 − j5.0 = −j17.0\nY33 = y_e + y_b + y_a = −j0.8 − j4.0 − j4.0 = −j8.8\nY44 = y_g + y_f + y_c = −j0.8 − j2.5 − j5.0 = −j8.3"},
+        {"titulo": "Coloca los términos mutuos", "detalle": "Fuera de la diagonal va el negativo de la admitancia entre las dos barras. Entre las barras 3 y 4 no hay rama directa: Y34 = 0.", "formula": "Y12 = Y21 = j8.0    Y13 = Y31 = j4.0    Y14 = Y41 = j2.5\nY23 = Y32 = j4.0    Y24 = Y42 = j5.0    Y34 = Y43 = 0"},
+        {"titulo": "Escribe las ecuaciones de nodo", "detalle": "Con la Ybus y las corrientes inyectadas (0 en las barras 1 y 2; I3 e I4 en las barras 3 y 4):", "formula": "Ybus · [V1 V2 V3 V4]ᵀ = [0, 0, 1.00∠−90°, 0.68∠−135°]ᵀ"},
+        {"titulo": "Resuelve el sistema lineal", "detalle": "Al invertir la Ybus se obtienen las tensiones de nodo. La barra 3 tiene la mayor tensión y la barra 4 la menor.", "formula": "V1 = 0.92846 − j0.29780 pu   |V1| = 0.97505∠−17.783°\nV2 = 0.92510 − j0.30091 pu   |V2| = 0.97281∠−18.018°\nV3 = 0.95616 − j0.27214 pu   |V3| = 0.99414∠−15.887°\nV4 = 0.89488 − j0.32890 pu   |V4| = 0.95341∠−20.180°"}
+      ],
+      "reto": {
+        "tipo": "ybus",
+        "boton": "▶️ Armar la Ybus",
+        "fila": 2,
+        "columna": 2,
+        "parte": "imaginaria",
+        "pregunta": "¿Cuánto vale la parte imaginaria de Y22, en pu? (escribe −17.0 para −j17.0)",
+        "unidad": "pu",
+        "respuesta": -17.0,
+        "tolerancia": 0.05,
+        "formato": "%.2f"
+      },
+      "verificacion": {
+        "tipo": "ybus",
+        "esperada": [
+          [[0.0, -14.5], [0.0, 8.0], [0.0, 4.0], [0.0, 2.5]],
+          [[0.0, 8.0], [0.0, -17.0], [0.0, 4.0], [0.0, 5.0]],
+          [[0.0, 4.0], [0.0, 4.0], [0.0, -8.8], [0.0, 0.0]],
+          [[0.0, 2.5], [0.0, 5.0], [0.0, 0.0], [0.0, -8.3]]
+        ],
+        "explicacion": "El programa arma la Ybus con la misma regla del libro: suma las ramas en la diagonal y resta la admitancia entre cada par de barras. Las ramas al nodo de referencia 0 (generador y motor con sus transformadores) se representan como admitancias shunt de −j0.8 en las barras 3 y 4. La matriz del programa coincide elemento a elemento con la del libro.",
+        "voltajes_libro": [[0.928459, -0.297799], [0.925101, -0.300909], [0.956163, -0.272140], [0.894877, -0.328901]],
+        "explicacion_voltajes": "El libro plantea un sistema lineal: Ybus·V = I. La FEM de cada máquina se cambia por una fuente de corriente I = E/(j1.25), que es I3 = 1.00∠−90° pu en la barra 3 e I4 = 0.68∠−135° pu en la barra 4. En el simulador ese cálculo es el método «Fuentes de corriente (Y·V = I)»: toma la FEM y el shunt −j0.8 de cada máquina y resuelve V = Ybus⁻¹·I.",
+        "explicacion_flujo": "Newton-Raphson, Gauss-Seidel y desacoplado rápido resuelven un problema distinto: un flujo de potencia donde el motor es una barra PQ sin carga (Pd = Qd = 0) y no usan la FEM. Por eso dan |V| = 0.9220, 0.9125, 1.0000 y 0.8274 pu, con ángulos 0°. Esos valores no son los del ejemplo, porque el ejemplo 7.1 no es un flujo de potencia: pide la Ybus y las ecuaciones nodales."
+      }
+    },
+    {
+      "id": "leccion_7",
+      "numero": "Lección 7",
+      "problema_id": "ejemplo_9_2",
+      "numero_libro": "Ejemplo 9.2",
+      "titulo": "Gauss-Seidel: primera iteración de la barra 2",
+      "tema": "Gauss-Seidel · factor de aceleración",
+      "objetivo": "Seguir la primera iteración de Gauss-Seidel del sistema de 4 barras Abedul–Olmo–Pino–Arce y aplicar el factor de aceleración del libro.",
+      "caso": "ejemplo_9_2",
+      "enunciado": "El sistema de 4 barras Abedul–Olmo–Pino–Arce (figura 9.2), con las líneas de la tabla 9.2 y los datos de barras de la tabla 9.3, se estudia por el método de Gauss-Seidel. Encuentre el valor de V2 para la primera iteración suponiendo que los cálculos iterativos comienzan en la barra 2. Base 100 MVA y 230 kV. Use el factor de aceleración 1.6 del libro.",
+      "resultado_libro": "Ybus en la tabla 9.4. Primera iteración sin acelerar: V2 = 0.983564 − j0.032316 pu. Con factor de aceleración 1.6: **V2,ac = 0.973703 − j0.051706 pu** y V3,ac = 0.953949 − j0.066708 pu. La barra 4 (PV) da Q4 = 1.654151 pu y V4,corr = 1.019945 − j0.010625 pu (ejemplo 9.3).",
+      "tabla_libro": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["Y21", "−(3.815629 − j19.078144)"],
+          ["Y22", "8.985190 − j44.835953"],
+          ["Y24", "−(5.169561 − j25.847809)"],
+          ["V2(1) sin acelerar", "0.983564 − j0.032316 pu"],
+          ["V2,ac(1) con α = 1.6", "0.973703 − j0.051706 pu"],
+          ["V3,ac(1) con α = 1.6", "0.953949 − j0.066708 pu"],
+          ["V4,corr(1) (ejemplo 9.3)", "1.019945 − j0.010625 pu"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Enunciado", "archivo": "ejercicios/capturas/ejemplo_9_2_enunciado.png", "pie": "Enunciado del ejemplo 9.2, figura 9.2 y tabla 9.2 (datos de líneas)."},
+        {"titulo": "Datos y Ybus", "archivo": "ejercicios/capturas/ejemplo_9_2_tablas.png", "pie": "Tabla 9.3 (datos de barras) y tabla 9.4 (Ybus del sistema)."},
+        {"titulo": "V2 (1.ª iter.)", "archivo": "ejercicios/capturas/ejemplo_9_2_v2.png", "pie": "Primera iteración de la barra 2: V2 = 0.983564 − j0.032316 pu."},
+        {"titulo": "Aceleración", "archivo": "ejercicios/capturas/ejemplo_9_2_aceleracion.png", "pie": "Factor de aceleración α = 1.6 y cálculo de V2,ac."},
+        {"titulo": "Resultado final", "archivo": "ejercicios/capturas/ejemplo_9_5_resultado.png", "pie": "Figura 9.4: solución convergida del sistema (Newton-Raphson), para comparar."}
+      ],
+      "flujo": [
+        {"donde": "Barra lateral → Caso de estudio", "accion": "Elige «Ejemplo 9.2 (Stevenson, cap. 9) — Sistema de 4 barras Abedul–Olmo–Pino–Arce»."},
+        {"donde": "Practica aquí → Orden de actualización", "accion": "Elige 2 → 3 → 4: el cálculo empieza por la barra 2."},
+        {"donde": "Practica aquí → Datos de partida", "accion": "Todas las barras parten de 1.0∠0°, salvo la barra 4 (PV), que usa 1.02 pu."},
+        {"donde": "Practica aquí → Factor de aceleración", "accion": "El reto ya trae α = 1.6, como en el libro."},
+        {"donde": "Practica aquí → tabla de resultados", "accion": "Lee las tensiones después de la pasada: V2,ac, V3,ac y V4,corr."},
+        {"donde": "Tu respuesta", "accion": "Escribe la parte real de V2,ac y compárala con 0.9737 pu."}
+      ],
+      "pista": "Primero calcula V2 sin acelerar con la ecuación de la barra 2. Después aplica V_ac = V_previo + α·(V_nuevo − V_previo) con α = 1.6.",
+      "explicacion": "V2 parte de 1.0∠0°. La ecuación de la barra 2 da V2 = 0.983564 − j0.032316 pu. Con el factor 1.6: V2,ac = 1 + 1.6·[(0.983564 − j0.032316) − 1] = 0.973703 − j0.051706 pu. Las barras 3 y 4 siguen con el cálculo usando ya V2,ac.",
+      "pasos_libro": [
+        {"titulo": "Arma la Ybus (tabla 9.4)", "detalle": "Parte de las admitancias de línea de la tabla 9.2 y de las susceptancias en paralelo b/2 de cada extremo. Por ejemplo, para la barra 2:", "formula": "Y22 = (3.815629 − j19.078144) + (5.169561 − j25.847809)\n      + j0.05125 + j0.03875 = 8.985190 − j44.835953"},
+        {"titulo": "Escribe la ecuación de la barra 2", "detalle": "La barra 2 es de carga: S2 = −(1.70 + j1.0535) pu. La barra 1 es la de compensación (1.0∠0°) y la barra 4 es de voltaje controlado (1.02 pu).", "formula": "V2 = (1/Y22) · [ conj(S2)/conj(V2) − (Y21·V1 + Y23·V3 + Y24·V4) ]\nY21 = −(3.815629 − j19.078144)   Y24 = −(5.169561 − j25.847809)"},
+        {"titulo": "Evalúa la primera iteración", "detalle": "Con V2 = V3 = 1.0∠0° y V4 = 1.02∠0° como valores de partida:", "formula": "V2(1) = 0.983564 − j0.032316 pu"},
+        {"titulo": "Aplica el factor de aceleración", "detalle": "El libro usa α = 1.6: el valor almacenado es el anterior más 1.6 veces la corrección.", "formula": "V_ac = V_previo + α·(V_nuevo − V_previo)\nV2,ac(1) = 1 + 1.6·[(0.983564 − j0.032316) − 1]\n          = 0.973703 − j0.051706 pu"},
+        {"titulo": "Sigue con la barra 3", "detalle": "Con V2,ac(1) ya calculada se obtiene V3 y se acelera igual.", "formula": "V3(1) = 0.971218 − j0.041692 pu\nV3,ac(1) = 0.953949 − j0.066708 pu"},
+        {"titulo": "Termina en la barra 4 (PV)", "detalle": "La barra 4 es de voltaje controlado: se calcula Q4, se obtiene V4 y se corrige su magnitud a 1.02 pu (ejemplo 9.3).", "formula": "Q4(1) = 1.654151 pu\nV4 = 1.017874 − j0.010604 → V4,corr(1) = 1.019945 − j0.010625 pu"}
+      ],
+      "reto": {
+        "tipo": "gauss_seidel",
+        "boton": "▶️ Ejecutar una pasada con α = 1.6",
+        "inicial": {},
+        "pasadas": 1,
+        "aceleracion": 1.6,
+        "opciones": [
+          {"etiqueta": "2 → 3 → 4", "orden": [2, 3, 4]},
+          {"etiqueta": "4 → 3 → 2", "orden": [4, 3, 2]},
+          {"etiqueta": "3 → 2 → 4", "orden": [3, 2, 4]}
+        ],
+        "barra": 2,
+        "magnitud": "parte_real",
+        "pregunta": "¿Cuál es la parte real de V2 después de la primera iteración con α = 1.6, en pu?",
+        "unidad": "pu",
+        "respuesta": 0.9737,
+        "tolerancia": 0.002,
+        "formato": "%.4f"
+      },
+      "verificacion": {
+        "objetivo": "Parte real de V2 (pu)",
+        "metodos": ["Newton-Raphson", "Gauss-Seidel", "Desacoplado rápido", "Flujo DC"],
+        "notas": {
+          "Newton-Raphson": "Newton-Raphson da la solución final: V2 = 0.982∠−0.976° (parte real 0.9823 pu). El reto pide la primera pasada de Gauss-Seidel (0.9737 pu). La diferencia (≈0.009 pu) es normal: una iteración todavía no converge.",
+          "Gauss-Seidel": "Gauss-Seidel completo converge al mismo resultado final del libro (figura 9.4): V2 = 0.982∠−0.976°, parte real 0.9823 pu. La primera pasada acelerada (0.9737 pu) es un paso intermedio.",
+          "Desacoplado rápido": "Método desacoplado: converge a la misma solución final, V2 = 0.982∠−0.976° (parte real 0.9823 pu). No es comparable con una sola iteración.",
+          "Flujo DC": "El flujo DC supone |V| = 1.0 pu y desprecia R, Q y pérdidas: da solo un ángulo aproximado (−1.10°) y una parte real de 0.9998 pu. No sirve para comprobar el valor del libro."
+        },
+        "explicacion": "El valor del libro (0.973703 pu) es el resultado de una sola pasada de Gauss-Seidel con aceleración 1.6. Los métodos completos convergen a V2 = 0.9823∠−0.976° (figura 9.4). La diferencia es la distancia que falta por iterar: al repetir pasadas, V2 se acerca a 0.9823 pu."
+      }
+    },
+    {
+      "id": "leccion_8",
+      "numero": "Lección 8",
+      "problema_id": "ejemplo_9_3",
+      "numero_libro": "Ejemplo 9.3",
+      "titulo": "Barra de voltaje controlado: tensión de la barra 4",
+      "tema": "Gauss-Seidel · barra PV",
+      "objetivo": "Completar la primera iteración del sistema de 4 barras calculando la barra 4: reactiva Q4, tensión y corrección de módulo a 1.02 pu.",
+      "caso": "ejemplo_9_2",
+      "enunciado": "Encuentre el voltaje en la barra 4 del ejemplo 9.2 para completar la primera iteración del procedimiento de Gauss-Seidel, considerando los valores acelerados anteriormente indicados en lugar de los voltajes originalmente estimados en las barras 2 y 3 (ejemplo 9.3 del libro).",
+      "resultado_libro": "Q4(1) = 1.654151 pu. Tensión calculada: V4 = 1.017874 − j0.010604 pu. Al corregir la magnitud a 1.02 pu: **V4,corr = 1.019945 − j0.010625 pu** (|V4| = 1.02 pu, ángulo −0.597°).",
+      "tabla_libro": {
+        "columnas": ["Cantidad", "Valor"],
+        "filas": [
+          ["Q4(1)", "1.654151 pu"],
+          ["V4 antes de corregir", "1.017874 − j0.010604 pu"],
+          ["|V4| antes de corregir", "1.017929 pu"],
+          ["V4 corregido", "1.019945 − j0.010625 pu"],
+          ["Ángulo de V4", "−0.597°"]
+        ]
+      },
+      "capturas": [
+        {"titulo": "Enunciado", "archivo": "ejercicios/capturas/ejemplo_9_3_q4.png", "pie": "Ejemplo 9.3: cálculo de la reactiva Q4 de la barra 4."},
+        {"titulo": "Solución", "archivo": "ejercicios/capturas/ejemplo_9_3_v4.png", "pie": "Cálculo de V4 y corrección de la magnitud a 1.02 pu."},
+        {"titulo": "Resultado final", "archivo": "ejercicios/capturas/ejemplo_9_5_resultado.png", "pie": "Figura 9.4: solución convergida del sistema (Newton-Raphson), para comparar."}
+      ],
+      "flujo": [
+        {"donde": "Barra lateral → Caso de estudio", "accion": "Elige «Ejemplo 9.2 (Stevenson, cap. 9) — Sistema de 4 barras Abedul–Olmo–Pino–Arce»."},
+        {"donde": "Practica aquí → Orden de actualización", "accion": "Elige 2 → 3 → 4: la barra 4 se calcula al final, con V2 y V3 ya aceleradas."},
+        {"donde": "Practica aquí → Datos de partida", "accion": "Todas las barras parten de 1.0∠0°, salvo la barra 4 (PV), que usa 1.02 pu."},
+        {"donde": "Practica aquí → Factor de aceleración", "accion": "El reto ya trae α = 1.6, como en el libro."},
+        {"donde": "Practica aquí → tabla de resultados", "accion": "Lee la fila de la barra 4: la columna Tensión muestra V4 corregida."},
+        {"donde": "Tu respuesta", "accion": "Escribe la parte real de V4 y compárala con 1.0199 pu."}
+      ],
+      "pista": "La barra 4 es PV: primero se calcula Q4 con la tensión actual (1.02 pu) y las tensiones ya actualizadas de las barras 2 y 3. Después se corrige el módulo a 1.02 pu.",
+      "explicacion": "Con V2,ac y V3,ac el programa obtiene Q4 = 1.654151 pu, V4 = 1.017874 − j0.010604 pu y, al fijar el módulo en 1.02 pu, V4,corr = 1.019945 − j0.010625 pu. El ángulo es −0.597°.",
+      "pasos_libro": [
+        {"titulo": "Calcula la reactiva de la barra 4", "detalle": "La barra 4 es de voltaje controlado: P4 = 3.18 − 0.80 = 2.38 pu (generación menos carga) y Q4 se calcula con la tensión actual y los valores acelerados de las barras 2 y 3.", "formula": "Q4 = Im( V4 · conj(I4) )\nQ4(1) = 1.654151 pu"},
+        {"titulo": "Aplica la ecuación de Gauss-Seidel", "detalle": "Con S4 = 2.38 + j1.654151 pu y V4 = 1.02∠0° se calcula la nueva tensión de la barra 4.", "formula": "V4 = (1/Y44) · [ conj(S4)/conj(V4) − (Y41·V1 + Y42·V2,ac + Y43·V3,ac) ]\nV4 = 1.017874 − j0.010604 pu"},
+        {"titulo": "Corrige la magnitud", "detalle": "Como |V4| es un valor especificado (1.02 pu), se conserva el ángulo y se fija el módulo.", "formula": "|V4| = 1.017929 pu\nV4,corr = 1.02 · V4 / |V4| = 1.019945 − j0.010625 pu"},
+        {"titulo": "Lee el resultado", "detalle": "La parte real es 1.0199 pu; el módulo es 1.02 pu por definición y el ángulo es −0.597°."}
+      ],
+      "reto": {
+        "tipo": "gauss_seidel",
+        "boton": "▶️ Ejecutar una pasada con α = 1.6",
+        "inicial": {},
+        "pasadas": 1,
+        "aceleracion": 1.6,
+        "opciones": [
+          {"etiqueta": "2 → 3 → 4", "orden": [2, 3, 4]},
+          {"etiqueta": "4 → 2 → 3", "orden": [4, 2, 3]},
+          {"etiqueta": "2 → 4 → 3", "orden": [2, 4, 3]}
+        ],
+        "barra": 4,
+        "magnitud": "parte_real",
+        "pregunta": "¿Cuál es la parte real de V4 después de corregir la magnitud, en pu?",
+        "unidad": "pu",
+        "respuesta": 1.0199,
+        "tolerancia": 0.002,
+        "formato": "%.4f"
+      },
+      "verificacion": {
+        "objetivo": "Parte real de V4 (pu)",
+        "metodos": ["Newton-Raphson", "Gauss-Seidel", "Desacoplado rápido", "Flujo DC"],
+        "notas": {
+          "Flujo DC": "El flujo DC supone |V| = 1.0 pu en todas las barras y desprecia R y Q: da una parte real de 0.9995 pu. No sirve para comprobar |V4| = 1.02 pu."
+        },
+        "explicacion": "Newton-Raphson, Gauss-Seidel y desacoplado rápido coinciden con el libro: en la barra PV la magnitud queda fija en 1.02 pu y el ángulo final es 1.523°, así que la parte real es 1.0196 pu (frente a 1.0199 pu de la primera pasada). El flujo DC difiere porque no modela la magnitud especificada y supone 1.0 pu."
+      }
+    }
+  ]
+}
