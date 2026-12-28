@@ -37,6 +37,9 @@ def instalar_ollama():
                         print(f"Instalador de Ollama: {recibido * 100 // total}%", flush=True)
                         siguiente = (recibido * 100 // total // 10 + 1) * 10
         verificar = (
+            "$ErrorActionPreference = 'Stop'; "
+            "Import-Module (Join-Path $PSHOME "
+            "'Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1'); "
             "$s = Get-AuthenticodeSignature -LiteralPath '.\\OllamaSetup.exe'; "
             "if ($s.Status -ne 'Valid' -or $s.SignerCertificate.GetNameInfo("
             "[System.Security.Cryptography.X509Certificates.X509NameType]::SimpleName,"
