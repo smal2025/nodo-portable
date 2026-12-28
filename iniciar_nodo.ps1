@@ -104,6 +104,12 @@ if (-not (Test-Path (Join-Path $PSScriptRoot "web\dist\index.html"))) {
     exit 1
 }
 
+# Prepara el servicio local y el modelo que usa la API para leer ejercicios.
+& $py @pyArgs (Join-Path $PSScriptRoot "api\preparar_ia.py")
+if ($LASTEXITCODE -ne 0) {
+    Escribir "Nodo abrira sin la IA preparada. Revisa el mensaje anterior y vuelve a abrir iniciar_nodo.bat para reintentar." "Yellow"
+}
+
 # --- 5. Puerto libre --------------------------------------------------------
 function Puerto-Libre([int]$p) {
     $cliente = New-Object System.Net.Sockets.TcpClient
@@ -135,8 +141,6 @@ Escribir ("  Nodo - Analisis de Sistemas de Potencia") "Green"
 Escribir ("  Abre: http://127.0.0.1:" + $puertoFinal) "Green"
 Escribir "  Ctrl+C para detener" "Green"
 Escribir "=====================================================" "Green"
-Escribir ""
-Escribir "La pestana 'Resolver con IA' necesita Ollama encendido (opcional)." "DarkGray"
 Escribir ""
 
 if (-not $SinNavegador) {

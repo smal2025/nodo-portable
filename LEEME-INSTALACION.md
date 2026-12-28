@@ -1,76 +1,28 @@
-# Nodo · Cómo instalar el programa en otro PC
+# Instalar y actualizar Nodo en Windows
 
-Este programa es la web «Nodo» (Análisis de Sistemas de Potencia) con su API y el
-motor de cálculo. El mismo proceso sirve la pantalla y los cálculos.
+## Antes de empezar
 
-## 1. Qué necesita el otro PC
+Usa Windows 10 (22H2) u 11 de 64 bits y Python 3.10 o posterior. Se recomienda Python 3.12. Durante la instalación de Python, marca **Add python.exe to PATH**. El primer arranque necesita internet y espacio para el instalador temporal, Ollama y el modelo. Ollama indica al menos 4 GB para el programa y el modelo ocupa otros 3,2 GB. [Requisitos de Ollama](https://docs.ollama.com/windows) · [Ficha del modelo](https://ollama.com/library/qwen2.5vl:3b)
 
-- Windows 10 u 11 de 64 bits.
-- **Python 3.10 o superior** (recomendado 3.12). Descárgalo de https://www.python.org/downloads/
-  y marca la casilla **«Add python.exe to PATH»** al instalar.
-- Internet **solo la primera vez**, para que Python instale sus librerías
-  (`fastapi`, `uvicorn`, `pydantic`, `reportlab`).
-- Opcional, para la pestaña «Resolver con IA»: **Ollama** (https://ollama.com/download)
-  con un modelo de visión:
-  ```
-  ollama pull qwen2.5vl:3b
-  ```
-  También puedes instalar `llama3.2-vision` para usarlo como alternativa.
+## Instalación nueva
 
-## 2. Qué copiar
+1. Descarga [Nodo-Portable.zip](https://github.com/smal2025/nodo-portable/releases/latest/download/Nodo-Portable.zip) desde tu cuenta de GitHub con acceso al repositorio.
+2. En el Explorador, haz clic derecho sobre el ZIP y elige **Extraer todo**.
+3. Abre la carpeta extraída y ejecuta **`iniciar_nodo.bat`**. Deja la consola abierta. La primera vez instala las librerías de Python. Si hace falta, descarga e instala Ollama desde su sitio oficial y solicita el modelo de visión **`qwen2.5vl:3b`**. La consola muestra el progreso del modelo.
+4. Cuando veas **Resolver con IA listo**, espera a que se abra Nodo en tu navegador. En la pestaña **Resolver con IA**, sube una foto legible del ejercicio. El modelo lee los datos de la imagen y el motor de Nodo calcula la solución.
+5. Para detener Nodo, pulsa **Ctrl+C** en la consola. En los siguientes arranques, abre el mismo archivo BAT.
 
-1. En este PC, ejecuta en PowerShell dentro de la carpeta del proyecto:
-   ```
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\empaquetar.ps1
-   ```
-   Eso crea `entrega\Nodo-Portable\` y `entrega\Nodo-Portable.zip` (unos 10 MB).
-2. Copia el ZIP (o la carpeta) al otro PC, por USB o por red.
-3. Descomprímelo, por ejemplo en `C:\Nodo`.
+## Si ya usas la primera entrega
 
-No hace falta copiar `web\node_modules`, `web\src` ni `.venv_web`: el ZIP ya
-trae la interfaz compilada (`web\dist`) y el motor compilado (`motor\build\motor_cli.exe`).
+1. Cierra Nodo y descarga [Nodo-Parche-IA.zip](https://github.com/smal2025/nodo-portable/releases/download/entrega-2/Nodo-Parche-IA.zip).
+2. Extrae el contenido directamente en la carpeta donde ya está `iniciar_nodo.bat`. Si usas **Extraer todo**, selecciona esa carpeta como destino. Acepta el reemplazo de archivos.
+3. Abre `iniciar_nodo.bat` para aplicar la preparación automática. Tus proyectos siguen en `Analisis_Sistemas_Potencia\datos\personalizado_*.json`.
 
-## 3. Primer arranque
+## Si algo falla
 
-1. Entra a la carpeta `Nodo-Portable` y haz doble clic en **`iniciar_nodo.bat`**.
-2. La primera vez crea el entorno `.venv_web` e instala las librerías (1 a 3 minutos).
-3. Se abre solo el navegador en `http://127.0.0.1:8000`.
-4. Para cerrar el programa, cierra la ventana negra o pulsa `Ctrl+C`.
+- **Descarga interrumpida**. Comprueba la conexión y el espacio libre, cierra Nodo y abre otra vez el BAT. Ollama reutiliza los archivos del modelo que ya descargó.
+- **El navegador no se abre**. Copia la dirección local que muestra la consola. Nodo busca un puerto disponible a partir de 8000.
+- **Python no se encuentra**. Instala Python con la opción de añadirlo al PATH y vuelve a abrir el BAT.
+- **Servidor de IA personalizado**. Si has definido `OLLAMA_URL` con un servidor remoto, Nodo usará el servicio y los modelos de ese servidor. La preparación automática se aplica al servicio local. Si has configurado otro modelo con `IA_MODELO_VISION`, ese será el que se prepare.
 
-Opciones del lanzador (desde PowerShell):
-
-```
-.\iniciar_nodo.ps1 -SinNavegador     # no abre el navegador
-.\iniciar_nodo.ps1 -Puerto 8010      # usa otro puerto si el 8000 está ocupado
-```
-
-## 4. Pestaña «Resolver con IA» (opcional)
-
-1. Instala Ollama y ejecuta `ollama pull qwen2.5vl:3b`.
-2. Mantén Ollama abierto (el icono de la barra de tareas sirve).
-3. Si Ollama no responde, la pestaña lo avisa; el resto del programa funciona igual.
-
-El análisis de una foto puede tardar entre 1 y 3 minutos en una PC sin tarjeta
-gráfica potente. El tiempo total está limitado a 300 s por foto.
-
-## 5. Dónde se guardan tus datos
-
-- Proyectos creados en «Mis proyectos»: `Analisis_Sistemas_Potencia\datos\personalizado_*.json`.
-- Ejercicios y lecciones del curso: `Analisis_Sistemas_Potencia\ejercicios\`.
-- La carpeta se puede copiar completa de un PC a otro para llevar tus proyectos.
-
-## 6. Si algo falla
-
-- **«No se encontro Python»**: instala Python 3.12 y marca «Add python.exe to PATH»;
-  cierra y abre de nuevo la ventana.
-- **«Falta el motor de calculo»**: recompílalo en ese PC con:
-  ```
-  python -m pip install ziglang
-  python motor\build.py
-  ```
-  (o usa CMake con Visual Studio, ver `motor\CMakeLists.txt`).
-- **«Falta la interfaz compilada»**: en un PC con Node.js ejecuta `cd web`, `npm install`,
-  `npm run build` y vuelve a copiar la carpeta `web\dist`.
-- **Puerto ocupado**: el lanzador busca el siguiente puerto libre solo; mira la
-  dirección que muestra en pantalla.
-- **Instalar de nuevo las librerías**: borra la carpeta `.venv_web` y vuelve a abrir `iniciar_nodo.bat`.
+Desde PowerShell puedes usar `.\iniciar_nodo.ps1 -SinNavegador` para abrir solo el servidor, o `.\iniciar_nodo.ps1 -Puerto 8010` para elegir el puerto inicial.
